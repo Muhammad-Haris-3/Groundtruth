@@ -1,0 +1,14 @@
+round,task,date_written,sentence
+3,T304542,May 5th,Deploy back-end (on May 5th at 13h UTC)
+3,T304542,May 18,Deploy front-end (May 18)
+3,T304542,May 18,"The deployment is announced in Tech News , ""starting on Wednesday"" (May 18), hence it can be done anytime after this date."
+5,T304549,October 17,The backend deployment is scheduled to happen on week 42 (starting October 17).
+6,T304550,March 15,Deploy front-end - March 15
+8,T308133,April 12,"Deploy front-end, April 12, (except for gorwiki which will be deployed within T308134 on May 17th)"
+8,T308133,May 17th,"Deploy front-end, April 12, (except for gorwiki which will be deployed within T308134 on May 17th)"
+8,T308133,April 12,"If everything goes well, can we imagine deploying these wikis on Wednesday April 12 (next week)?"
+8,T308133,April 12,I announced the deployment in Tech News for next week (April 12).
+9,T308134,May 17,"Can we deploy next Wednesday, May 17?"
+11,T308136,August 16,We can schedule all other wikis for deployment on Wednesday August 16.
+12,T308137,Sept 6th,I set the date to deploy on Sept 6th.
+13,T308138,Sept 6th,can we schedule a deployment for Sept 6th?

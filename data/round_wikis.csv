@@ -1,0 +1,280 @@
+round,task,wiki_code,wiki_name
+4,T304548,ab,Abkhazian
+4,T304548,ace,Achinese
+4,T304548,ady,Adyghe
+4,T304548,af,Afrikaans
+4,T304548,ak,Akan
+4,T304548,als,Alemannisch
+4,T304548,am,Amharic
+4,T304548,an,Aragonese
+4,T304548,ang,Old English
+4,T304548,arc,Aramaic
+4,T304548,arz,Egyptian Arabic
+4,T304548,as,Assamese
+4,T304548,ast,Asturian
+4,T304548,atj,Atikamekw
+4,T304548,av,Avaric
+4,T304548,ay,Aymara
+4,T304548,az,Azerbaijani
+4,T304548,azb,South Azerbaijani
+4,T304548,ja,Japanese
+5,T304549,as,Assamese
+5,T304549,ba,Bashkir
+5,T304549,ban,Balinese
+5,T304549,bar,Bavarian
+5,T304549,bat-smg,Samogitian
+5,T304549,bcl,Bikol Central
+5,T304549,be,Belarusian
+5,T304549,bg,Bulgarian
+5,T304549,bh,Bhojpuri
+5,T304549,bi,Bislama
+5,T304549,bjn,Banjar
+5,T304549,bm,Bambara
+5,T304549,bo,Tibetan
+5,T304549,bpy,Bishnupriya
+5,T304549,br,Breton
+5,T304549,bs,Bosnian
+5,T304549,bug,Buginese
+5,T304549,bxr,Buryat
+5,T304549,id,Indonesian
+6,T304550,cbk-zam,Chavacano de Zamboanga
+6,T304550,cdo,Min Dong Chinese
+6,T304550,ce,Chechen
+6,T304550,ceb,Cebuano
+6,T304550,ch,Chamorro
+6,T304550,chr,Cherokee
+6,T304550,chy,Cheyenne
+6,T304550,ckb,Central Kurdish
+6,T304550,co,Corsican
+6,T304550,cr,Cree
+6,T304550,crh,Crimean Tatar
+6,T304550,csb,Kashubian
+6,T304550,cu,Church Slavic
+6,T304550,cv,Chuvash
+6,T304550,cy,Welsh
+6,T304550,it,Italian
+7,T304551,ary,Darija
+7,T304551,da,Danish
+7,T304551,din,Dinka
+7,T304551,diq,Zazaki
+7,T304551,dsb,Lower Sorbian
+7,T304551,dv,Divehi
+7,T304551,dz,Dzongkha
+7,T304551,ee,Ewe
+7,T304551,el,Greek
+7,T304551,eml,Emiliano-Romagnolo
+7,T304551,eo,Esperanto
+7,T304551,et,Estonian
+7,T304551,eu,Basque
+7,T304551,ext,Extremaduran
+7,T304551,tum,Tumbuka
+8,T308133,ff,Fulah
+8,T308133,fi,Finnish
+8,T308133,fiu-vro,Võro
+8,T308133,fj,Fijian
+8,T308133,fo,Faroese
+8,T308133,frp,Arpitan
+8,T308133,frr,Northern Frisian
+8,T308133,fur,Friulian
+8,T308133,fy,Western Frisian
+8,T308133,ga,Irish
+8,T308133,gag,Gagauz
+8,T308133,gan,Gan Chinese
+8,T308133,gcr,Guianan Creole
+8,T308133,gd,Scottish Gaelic
+8,T308133,gl,Galician
+8,T308133,glk,Gilaki
+8,T308133,gn,Guarani
+8,T308133,gom,Goan Konkani
+8,T308133,gor,Gorontalo
+8,T308133,got,Gothic
+8,T308133,gu,Gujarati
+8,T308133,gv,Manx
+9,T308134,ha,Hausa
+9,T308134,hak,Hakka Chinese
+9,T308134,haw,Hawaiian
+9,T308134,hif,Fiji Hindi
+9,T308134,hr,Croatian
+9,T308134,hsb,Upper Sorbian
+9,T308134,ht,Haitian Creole
+9,T308134,hy,Armenian
+9,T308134,hyw,Western Armenian
+9,T308134,ia,Interlingua
+9,T308134,ie,Interlingue
+9,T308134,ig,Igbo
+9,T308134,ik,Inupiaq
+9,T308134,ilo,Iloko
+9,T308134,inh,Ingush
+9,T308134,io,Ido
+9,T308134,is,Icelandic
+9,T308134,iu,Inuktitut
+9,T308134,jam,Jamaican Patois
+9,T308134,jbo,Lojban
+9,T308134,jv,Javanese
+10,T308135,ka,Georgian
+10,T308135,kaa,Karakalpak
+10,T308135,kab,Kabyle
+10,T308135,kbd,Kabardian
+10,T308135,kbp,Kabiyè
+10,T308135,kg,Kongo
+10,T308135,ki,Kikuyu
+10,T308135,kk,Kazakh
+10,T308135,kl,Kalaallisut
+10,T308135,km,Khmer
+10,T308135,kn,Kannada
+10,T308135,koi,Komi-Permyak
+10,T308135,krc,Karachay-Balkar
+10,T308135,ks,Kashmiri
+10,T308135,ksh,Colognian
+10,T308135,ku,Kurdish
+10,T308135,kv,Komi
+10,T308135,kw,Cornish
+10,T308135,ky,Kyrgyz
+11,T308136,la,Latin
+11,T308136,lad,Ladino
+11,T308136,lb,Luxembourgish
+11,T308136,lbe,Laki
+11,T308136,lez,Lezghian
+11,T308136,lfn,Lingua Franca Nova
+11,T308136,lg,Ganda
+11,T308136,li,Limburgish
+11,T308136,lij,Ligurian
+11,T308136,lmo,Lombard
+11,T308136,ln,Lingala
+11,T308136,lo,Lao
+11,T308136,lrc,Northern Luri
+11,T308136,lt,Lithuanian
+11,T308136,ltg,Latgalian
+11,T308136,lv,Latvian
+11,T308136,mai,Maithili
+11,T308136,map-bms,Basa Banyumasan
+11,T308136,mdf,Moksha
+11,T308136,mg,Malagasy
+11,T308136,hy,Armenian
+11,T308136,ky,Kyrgyz
+12,T308137,mhr,Eastern Mari
+12,T308137,mi,Maori
+12,T308137,min,Minangkabau
+12,T308137,mk,Macedonian
+12,T308137,ml,Malayalam
+12,T308137,mn,Mongolian
+12,T308137,mnw,Mon
+12,T308137,mr,Marathi
+12,T308137,mrj,Western Mari
+12,T308137,ms,Malay
+12,T308137,mt,Maltese
+12,T308137,mwl,Mirandese
+12,T308137,my,Burmese
+12,T308137,myv,Erzya
+12,T308137,mzn,Mazanderani
+12,T308137,na,Nauru
+12,T308137,nah,Nāhuatl
+12,T308137,nap,Neapolitan
+12,T308137,nds,Low German
+12,T308137,nds-nl,Low Saxon
+12,T308137,ne,Nepali
+12,T308137,new,Newari
+12,T308137,nn,Norwegian Nynorsk
+13,T308138,nov,Novial
+13,T308138,nqo,N'Ko
+13,T308138,nrm,Nouormand
+13,T308138,nso,Northern Sotho
+13,T308138,nv,Navajo
+13,T308138,ny,Nyanja
+13,T308138,oc,Occitan
+13,T308138,olo,Livvi-Karelian
+13,T308138,om,Oromo
+13,T308138,or,Oriya
+13,T308138,os,Ossetic
+13,T308138,pa,Punjabi
+13,T308138,pag,Pangasinan
+13,T308138,pam,Pampanga
+13,T308138,pap,Papiamento
+13,T308138,pcd,Picard
+13,T308138,pdc,Pennsylvania German
+13,T308138,pfl,Palatine German
+13,T308138,pi,Pali
+13,T308138,pih,Pitkern
+13,T308138,pms,Piedmontese
+13,T308138,pnb,Western Punjabi
+13,T308138,pnt,Pontic
+13,T308138,ps,Pashto
+14,T308139,sw,Swahili
+14,T308139,wa,Walloon
+14,T308139,war,Waray
+14,T308139,wo,Wolof
+14,T308139,wuu,Wu Chinese
+14,T308139,xal,Kalmyk
+14,T308139,xh,Xhosa
+14,T308139,xmf,Mingrelian
+14,T308139,yi,Yiddish
+14,T308139,yo,Yoruba
+14,T308139,za,Zhuang
+14,T308139,zea,Zeelandic
+14,T308139,zh,Chinese
+14,T308139,zh-min-nan,Min Nan
+14,T308139,zh-yue,Cantonese
+14,T308139,zu,Zulu
+15,T308141,qu,Quechua
+15,T308141,rm,Romansh
+15,T308141,rmy,Romani
+15,T308141,rn,Rundi
+15,T308141,roa-rup,Aromanian
+15,T308141,roa-tara,Tarandíne
+15,T308141,rue,Rusyn
+15,T308141,rw,Kinyarwanda
+15,T308141,sa,Sanskrit
+15,T308141,sah,Sakha
+15,T308141,sat,Santali
+15,T308141,sc,Sardinian
+15,T308141,scn,Sicilian
+15,T308141,sco,Scots
+15,T308141,sd,Sindhi
+15,T308141,se,Northern Sami
+15,T308141,sg,Sango
+15,T308141,sh,Serbo-Croatian
+15,T308141,shn,Shan
+15,T308141,si,Sinhala
+15,T308141,sk,Slovak
+15,T308141,sl,Slovenian
+16,T308142,sm,Samoan
+16,T308142,sn,Shona
+16,T308142,so,Somali
+16,T308142,sq,Albanian
+16,T308142,sr,Serbian
+16,T308142,srn,Sranan Tongo
+16,T308142,ss,Swati
+16,T308142,st,Southern Sotho
+16,T308142,stq,Saterland Frisian
+16,T308142,su,Sundanese
+16,T308142,szl,Silesian
+16,T308142,szy,Sakizaya
+16,T308142,ta,Tamil
+16,T308142,tcy,Tulu
+16,T308142,te,Telugu
+16,T308142,tet,Tetum
+16,T308142,tg,Tajik
+16,T308142,th,Thai
+17,T308143,ti,Tigrinya
+17,T308143,tk,Turkmen
+17,T308143,tl,Tagalog
+17,T308143,tn,Tswana
+17,T308143,to,Tongan
+17,T308143,tpi,Tok Pisin
+17,T308143,tr,Turkish
+17,T308143,ts,Tsonga
+17,T308143,tt,Tatar
+17,T308143,tw,Twi
+17,T308143,ty,Tahitian
+17,T308143,tyv,Tuvinian
+17,T308143,udm,Udmurt
+17,T308143,ug,Uyghur
+17,T308143,ur,Urdu
+17,T308143,uz,Uzbek
+17,T308143,ve,Venda
+17,T308143,vec,Venetian
+17,T308143,vep,Veps
+17,T308143,vls,West Flemish
+17,T308143,vo,Volapük
+18,T308144,de,German
+18,T308144,en,English
