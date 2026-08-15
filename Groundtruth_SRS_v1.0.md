@@ -311,7 +311,7 @@ This SRS may not change any of them.
 | # | Milestone | Question it answers | Gate |
 |---|---|---|---|
 | **M0** | Treatment | Can it be established precisely, and is the timing defensible? | ✅ Complete |
-| **M1** | Panel | Which wikis are in, by rules fixed before outcomes? | Committed wiki list |
+| **M1** | Panel | Which wikis are in, by rules fixed before outcomes? | ✅ Complete |
 | **M2** | Outcomes | Can the trial's four outcomes be rebuilt from dumps? | Panel with denominators |
 | **M3** | Estimation | What is the effect? | ATT and event study |
 | **M4** | Falsification | Does it survive attack? | R-1 to R-7, published |

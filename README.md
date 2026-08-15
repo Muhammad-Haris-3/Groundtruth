@@ -32,14 +32,14 @@ and the known answer, and an account of why that distance is what it is.**
 
 ## Status
 
-**M0 complete — the treatment variable is established.** No outcome data has been
-downloaded.
+**M1 complete — the panel is fixed: 31 wikis, 10 treatment cohorts.** No outcome
+data has been downloaded.
 
 | Milestone | Question | State |
 |---|---|---|
 | **M0** | Can treatment be established, and is its timing defensible? | ✅ Complete |
-| M1 | Which wikis are in, by rules fixed before outcomes? | Next |
-| M2 | Can the trial's four outcomes be rebuilt from public dumps? | |
+| **M1** | Which wikis are in, by rules fixed before outcomes? | ✅ Complete |
+| M2 | Can the trial's four outcomes be rebuilt from public dumps? | Next |
 | M3 | What is the effect? | |
 | M4 | Does it survive attack? | |
 | M5 | How close is it to the trial, and why? | |

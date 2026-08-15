@@ -193,6 +193,61 @@ database names (`fiu_vro`, `zh_min_nanwiki`). Hyphen against underscore, and a
 `wiki` suffix. Joining the two sources without normalising drops exactly the
 hyphenated wikis and does so silently.
 
+## F-8 — Eleven of the thirty-one panel wikis were not assigned by the alphabet
+
+The panel is 31 wikis in 10 treatment cohorts. Cross-referencing each against the
+deployment rounds shows the identifying assumption working for most of them —
+and not for the rest.
+
+**Twenty wikis map to an alphabetical round, and the round number tracks the
+treatment date monotonically:**
+
+| round | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 12 | 15–17 |
+|---|---|---|---|---|---|---|---|---|---|
+| cohort | 2022-06 | 2022-10 | 2023-03 | 2023-04 | 2023-04 | 2023-05 | 2023-08 | 2023-09 | 2023-11 |
+
+That is what §2 claims, visible in the data: position in the alphabet determines
+position in time.
+
+**Eleven do not.**
+
+- **Nine wikis** — `ca`, `he`, `hi`, `ko`, `no`, `pt`, `simple`, `sv`, `uk` — all
+  treated 2022-05-19 and appearing in **no round at all**. They are the Growth
+  team's expansion set, chosen deliberately before the alphabetical sweep began.
+- **`ja` and `zh`** are listed in rounds 4 and 14 but were not enabled until
+  2025-12, years after those rounds ran. Their round did not determine their
+  treatment; being large did.
+
+### Why they are kept, and what is added instead
+
+They are **not** excluded, and the reasoning is worth stating because the
+opposite decision is defensible.
+
+Difference-in-differences is robust to selection on **levels** and fails on
+selection on **trends**. Being picked as an important mid-size wiki, or held back
+for being large, is selection on level: it says these wikis differ from the
+others in size and activity, which unit fixed effects absorb. It would only break
+identification if they were chosen for where their newcomer retention was
+*heading* — and nothing in the record suggests that.
+
+This is different in kind from F-2, where `tum` was moved because its community
+wanted the feature. Enthusiasm about a newcomer feature plausibly moves newcomer
+behaviour; being the ninth-largest Wikipedia does not.
+
+Excluding them would also cost a third of the panel and leave exactly 20 wikis,
+the M1 kill threshold, which is a bad reason to make a methodological choice and
+a worse one to make it after seeing the number.
+
+So instead, fixed here and before any outcome exists:
+
+> **R-8 — Alphabetical subset.** Re-estimate on the 20 wikis whose treatment was
+> assigned by the alphabetical sweep, excluding the nine expansion wikis and the
+> two held-back large ones. Published alongside the main estimate whatever it
+> shows.
+
+If the two disagree materially, the disagreement is the finding, and the
+alphabetical subset is the one to believe.
+
 ## F-5 — An ambiguity in the pre-registration's own wording
 
 §2 says "The assumption is not claimed for rounds 1–7 ... §4 excludes them." §4
