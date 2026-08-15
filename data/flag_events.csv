@@ -1,0 +1,332 @@
+wiki,date,enabled,change,commit,file,subject
+dewiki,2021-01-25,true,initial,e13c8d3855b9,wmf-config/InitialiseSettings.php,[beta] GrowthExperiments: set link recommendation feature flags
+dewiki,2021-03-11,,removed,eae43da24270,wmf-config/InitialiseSettings.php,Enable GrowthExperiments link recommendations on testwiki
+testwiki,2021-03-11,true,added,eae43da24270,wmf-config/InitialiseSettings.php,Enable GrowthExperiments link recommendations on testwiki
+cswiki,2021-05-03,true,added,6a04e6d539e1,wmf-config/InitialiseSettings.php,GrowthExperiments: enable link recommendations frontend on cswiki
+arwiki,2021-05-04,true,added,87dff0b1abe5,wmf-config/InitialiseSettings.php,GrowthExperiments: Enable link recommendations for target wikis
+bnwiki,2021-05-04,true,added,87dff0b1abe5,wmf-config/InitialiseSettings.php,GrowthExperiments: Enable link recommendations for target wikis
+viwiki,2021-05-04,true,added,87dff0b1abe5,wmf-config/InitialiseSettings.php,GrowthExperiments: Enable link recommendations for target wikis
+eswiki,2021-06-24,true,added,b31a2b7e28df,wmf-config/InitialiseSettings.php,GrowthExperiments: Enable link recommendation feature for more wikis
+fawiki,2021-06-24,true,added,b31a2b7e28df,wmf-config/InitialiseSettings.php,GrowthExperiments: Enable link recommendation feature for more wikis
+frwiki,2021-06-24,true,added,b31a2b7e28df,wmf-config/InitialiseSettings.php,GrowthExperiments: Enable link recommendation feature for more wikis
+huwiki,2021-06-24,true,added,b31a2b7e28df,wmf-config/InitialiseSettings.php,GrowthExperiments: Enable link recommendation feature for more wikis
+plwiki,2021-06-24,true,added,b31a2b7e28df,wmf-config/InitialiseSettings.php,GrowthExperiments: Enable link recommendation feature for more wikis
+rowiki,2021-06-24,true,added,b31a2b7e28df,wmf-config/InitialiseSettings.php,GrowthExperiments: Enable link recommendation feature for more wikis
+ruwiki,2021-06-24,true,added,b31a2b7e28df,wmf-config/InitialiseSettings.php,GrowthExperiments: Enable link recommendation feature for more wikis
+dewiki,2021-08-31,true,added,1437d99c1884,wmf-config/InitialiseSettings.php,Enable link recommendation frontent in dewiki and nlwiki
+nlwiki,2021-08-31,true,added,1437d99c1884,wmf-config/InitialiseSettings.php,Enable link recommendation frontent in dewiki and nlwiki
+dewiki,2021-11-15,false,flipped,4f17e85d4708,wmf-config/InitialiseSettings.php,GrowthExperiments: Disable link recommendation frontend on dewiki
+cawiki,2022-05-19,true,added,ab6cab576f0a,wmf-config/InitialiseSettings.php,GrothExperiments: Enable Add Link frontend on tier 3 wikis
+hewiki,2022-05-19,true,added,ab6cab576f0a,wmf-config/InitialiseSettings.php,GrothExperiments: Enable Add Link frontend on tier 3 wikis
+hiwiki,2022-05-19,true,added,ab6cab576f0a,wmf-config/InitialiseSettings.php,GrothExperiments: Enable Add Link frontend on tier 3 wikis
+kowiki,2022-05-19,true,added,ab6cab576f0a,wmf-config/InitialiseSettings.php,GrothExperiments: Enable Add Link frontend on tier 3 wikis
+nowiki,2022-05-19,true,added,ab6cab576f0a,wmf-config/InitialiseSettings.php,GrothExperiments: Enable Add Link frontend on tier 3 wikis
+ptwiki,2022-05-19,true,added,ab6cab576f0a,wmf-config/InitialiseSettings.php,GrothExperiments: Enable Add Link frontend on tier 3 wikis
+simplewiki,2022-05-19,true,added,ab6cab576f0a,wmf-config/InitialiseSettings.php,GrothExperiments: Enable Add Link frontend on tier 3 wikis
+svwiki,2022-05-19,true,added,ab6cab576f0a,wmf-config/InitialiseSettings.php,GrothExperiments: Enable Add Link frontend on tier 3 wikis
+ukwiki,2022-05-19,true,added,ab6cab576f0a,wmf-config/InitialiseSettings.php,GrothExperiments: Enable Add Link frontend on tier 3 wikis
+abwiki,2022-06-23,true,added,951e4af29169,wmf-config/InitialiseSettings.php,"GrowthExperiments: Enable link recommendations frontend, round 4"
+acewiki,2022-06-23,true,added,951e4af29169,wmf-config/InitialiseSettings.php,"GrowthExperiments: Enable link recommendations frontend, round 4"
+adywiki,2022-06-23,true,added,951e4af29169,wmf-config/InitialiseSettings.php,"GrowthExperiments: Enable link recommendations frontend, round 4"
+afwiki,2022-06-23,true,added,951e4af29169,wmf-config/InitialiseSettings.php,"GrowthExperiments: Enable link recommendations frontend, round 4"
+alswiki,2022-06-23,true,added,951e4af29169,wmf-config/InitialiseSettings.php,"GrowthExperiments: Enable link recommendations frontend, round 4"
+amwiki,2022-06-23,true,added,951e4af29169,wmf-config/InitialiseSettings.php,"GrowthExperiments: Enable link recommendations frontend, round 4"
+angwiki,2022-06-23,true,added,951e4af29169,wmf-config/InitialiseSettings.php,"GrowthExperiments: Enable link recommendations frontend, round 4"
+anwiki,2022-06-23,true,added,951e4af29169,wmf-config/InitialiseSettings.php,"GrowthExperiments: Enable link recommendations frontend, round 4"
+arcwiki,2022-06-23,true,added,951e4af29169,wmf-config/InitialiseSettings.php,"GrowthExperiments: Enable link recommendations frontend, round 4"
+arzwiki,2022-06-23,true,added,951e4af29169,wmf-config/InitialiseSettings.php,"GrowthExperiments: Enable link recommendations frontend, round 4"
+astwiki,2022-06-23,true,added,951e4af29169,wmf-config/InitialiseSettings.php,"GrowthExperiments: Enable link recommendations frontend, round 4"
+atjwiki,2022-06-23,true,added,951e4af29169,wmf-config/InitialiseSettings.php,"GrowthExperiments: Enable link recommendations frontend, round 4"
+avwiki,2022-06-23,true,added,951e4af29169,wmf-config/InitialiseSettings.php,"GrowthExperiments: Enable link recommendations frontend, round 4"
+aywiki,2022-06-23,true,added,951e4af29169,wmf-config/InitialiseSettings.php,"GrowthExperiments: Enable link recommendations frontend, round 4"
+azbwiki,2022-06-23,true,added,951e4af29169,wmf-config/InitialiseSettings.php,"GrowthExperiments: Enable link recommendations frontend, round 4"
+azwiki,2022-06-23,true,added,951e4af29169,wmf-config/InitialiseSettings.php,"GrowthExperiments: Enable link recommendations frontend, round 4"
+aswiki,2022-10-26,true,added,f82a533b4103,wmf-config/InitialiseSettings.php,GrowthExperiments: Enable link recommendation frontend for 5th round
+banwiki,2022-10-26,true,added,f82a533b4103,wmf-config/InitialiseSettings.php,GrowthExperiments: Enable link recommendation frontend for 5th round
+barwiki,2022-10-26,true,added,f82a533b4103,wmf-config/InitialiseSettings.php,GrowthExperiments: Enable link recommendation frontend for 5th round
+bat_smgwiki,2022-10-26,true,added,f82a533b4103,wmf-config/InitialiseSettings.php,GrowthExperiments: Enable link recommendation frontend for 5th round
+bawiki,2022-10-26,true,added,f82a533b4103,wmf-config/InitialiseSettings.php,GrowthExperiments: Enable link recommendation frontend for 5th round
+bclwiki,2022-10-26,true,added,f82a533b4103,wmf-config/InitialiseSettings.php,GrowthExperiments: Enable link recommendation frontend for 5th round
+be_x_oldwiki,2022-10-26,true,added,f82a533b4103,wmf-config/InitialiseSettings.php,GrowthExperiments: Enable link recommendation frontend for 5th round
+bewiki,2022-10-26,true,added,f82a533b4103,wmf-config/InitialiseSettings.php,GrowthExperiments: Enable link recommendation frontend for 5th round
+bgwiki,2022-10-26,true,added,f82a533b4103,wmf-config/InitialiseSettings.php,GrowthExperiments: Enable link recommendation frontend for 5th round
+bhwiki,2022-10-26,true,added,f82a533b4103,wmf-config/InitialiseSettings.php,GrowthExperiments: Enable link recommendation frontend for 5th round
+biwiki,2022-10-26,true,added,f82a533b4103,wmf-config/InitialiseSettings.php,GrowthExperiments: Enable link recommendation frontend for 5th round
+bjnwiki,2022-10-26,true,added,f82a533b4103,wmf-config/InitialiseSettings.php,GrowthExperiments: Enable link recommendation frontend for 5th round
+bmwiki,2022-10-26,true,added,f82a533b4103,wmf-config/InitialiseSettings.php,GrowthExperiments: Enable link recommendation frontend for 5th round
+brwiki,2022-10-26,true,added,f82a533b4103,wmf-config/InitialiseSettings.php,GrowthExperiments: Enable link recommendation frontend for 5th round
+bswiki,2022-10-26,true,added,f82a533b4103,wmf-config/InitialiseSettings.php,GrowthExperiments: Enable link recommendation frontend for 5th round
+bxrwiki,2022-10-26,true,added,f82a533b4103,wmf-config/InitialiseSettings.php,GrowthExperiments: Enable link recommendation frontend for 5th round
+idwiki,2022-10-26,true,added,f82a533b4103,wmf-config/InitialiseSettings.php,GrowthExperiments: Enable link recommendation frontend for 5th round
+cbk_zamwiki,2023-03-15,true,added,2f7455ca4d77,wmf-config/InitialiseSettings.php,GrowthExperiments: enable frontend of link recommendation for 6th round wikis
+cdowiki,2023-03-15,true,added,2f7455ca4d77,wmf-config/InitialiseSettings.php,GrowthExperiments: enable frontend of link recommendation for 6th round wikis
+cebwiki,2023-03-15,true,added,2f7455ca4d77,wmf-config/InitialiseSettings.php,GrowthExperiments: enable frontend of link recommendation for 6th round wikis
+cewiki,2023-03-15,true,added,2f7455ca4d77,wmf-config/InitialiseSettings.php,GrowthExperiments: enable frontend of link recommendation for 6th round wikis
+chrwiki,2023-03-15,true,added,2f7455ca4d77,wmf-config/InitialiseSettings.php,GrowthExperiments: enable frontend of link recommendation for 6th round wikis
+chwiki,2023-03-15,false,added,2f7455ca4d77,wmf-config/InitialiseSettings.php,GrowthExperiments: enable frontend of link recommendation for 6th round wikis
+chywiki,2023-03-15,true,added,2f7455ca4d77,wmf-config/InitialiseSettings.php,GrowthExperiments: enable frontend of link recommendation for 6th round wikis
+ckbwiki,2023-03-15,true,added,2f7455ca4d77,wmf-config/InitialiseSettings.php,GrowthExperiments: enable frontend of link recommendation for 6th round wikis
+cowiki,2023-03-15,true,added,2f7455ca4d77,wmf-config/InitialiseSettings.php,GrowthExperiments: enable frontend of link recommendation for 6th round wikis
+crhwiki,2023-03-15,true,added,2f7455ca4d77,wmf-config/InitialiseSettings.php,GrowthExperiments: enable frontend of link recommendation for 6th round wikis
+crwiki,2023-03-15,false,added,2f7455ca4d77,wmf-config/InitialiseSettings.php,GrowthExperiments: enable frontend of link recommendation for 6th round wikis
+csbwiki,2023-03-15,true,added,2f7455ca4d77,wmf-config/InitialiseSettings.php,GrowthExperiments: enable frontend of link recommendation for 6th round wikis
+cuwiki,2023-03-15,true,added,2f7455ca4d77,wmf-config/InitialiseSettings.php,GrowthExperiments: enable frontend of link recommendation for 6th round wikis
+cvwiki,2023-03-15,true,added,2f7455ca4d77,wmf-config/InitialiseSettings.php,GrowthExperiments: enable frontend of link recommendation for 6th round wikis
+cywiki,2023-03-15,true,added,2f7455ca4d77,wmf-config/InitialiseSettings.php,GrowthExperiments: enable frontend of link recommendation for 6th round wikis
+itwiki,2023-03-15,true,added,2f7455ca4d77,wmf-config/InitialiseSettings.php,GrowthExperiments: enable frontend of link recommendation for 6th round wikis
+arywiki,2023-04-12,true,added,d2497130f391,wmf-config/InitialiseSettings.php,"GrowthExperiments: enable add link frontend in 7,8th round wikis"
+dawiki,2023-04-12,true,added,d2497130f391,wmf-config/InitialiseSettings.php,"GrowthExperiments: enable add link frontend in 7,8th round wikis"
+dinwiki,2023-04-12,true,added,d2497130f391,wmf-config/InitialiseSettings.php,"GrowthExperiments: enable add link frontend in 7,8th round wikis"
+dsbwiki,2023-04-12,true,added,d2497130f391,wmf-config/InitialiseSettings.php,"GrowthExperiments: enable add link frontend in 7,8th round wikis"
+eewiki,2023-04-12,true,added,d2497130f391,wmf-config/InitialiseSettings.php,"GrowthExperiments: enable add link frontend in 7,8th round wikis"
+elwiki,2023-04-12,true,added,d2497130f391,wmf-config/InitialiseSettings.php,"GrowthExperiments: enable add link frontend in 7,8th round wikis"
+emlwiki,2023-04-12,true,added,d2497130f391,wmf-config/InitialiseSettings.php,"GrowthExperiments: enable add link frontend in 7,8th round wikis"
+eowiki,2023-04-12,true,added,d2497130f391,wmf-config/InitialiseSettings.php,"GrowthExperiments: enable add link frontend in 7,8th round wikis"
+etwiki,2023-04-12,true,added,d2497130f391,wmf-config/InitialiseSettings.php,"GrowthExperiments: enable add link frontend in 7,8th round wikis"
+euwiki,2023-04-12,true,added,d2497130f391,wmf-config/InitialiseSettings.php,"GrowthExperiments: enable add link frontend in 7,8th round wikis"
+extwiki,2023-04-12,true,added,d2497130f391,wmf-config/InitialiseSettings.php,"GrowthExperiments: enable add link frontend in 7,8th round wikis"
+ffwiki,2023-04-12,true,added,d2497130f391,wmf-config/InitialiseSettings.php,"GrowthExperiments: enable add link frontend in 7,8th round wikis"
+fiu_vrowiki,2023-04-12,true,added,d2497130f391,wmf-config/InitialiseSettings.php,"GrowthExperiments: enable add link frontend in 7,8th round wikis"
+fiwiki,2023-04-12,true,added,d2497130f391,wmf-config/InitialiseSettings.php,"GrowthExperiments: enable add link frontend in 7,8th round wikis"
+fjwiki,2023-04-12,true,added,d2497130f391,wmf-config/InitialiseSettings.php,"GrowthExperiments: enable add link frontend in 7,8th round wikis"
+fowiki,2023-04-12,true,added,d2497130f391,wmf-config/InitialiseSettings.php,"GrowthExperiments: enable add link frontend in 7,8th round wikis"
+frpwiki,2023-04-12,true,added,d2497130f391,wmf-config/InitialiseSettings.php,"GrowthExperiments: enable add link frontend in 7,8th round wikis"
+frrwiki,2023-04-12,true,added,d2497130f391,wmf-config/InitialiseSettings.php,"GrowthExperiments: enable add link frontend in 7,8th round wikis"
+furwiki,2023-04-12,true,added,d2497130f391,wmf-config/InitialiseSettings.php,"GrowthExperiments: enable add link frontend in 7,8th round wikis"
+gagwiki,2023-04-12,true,added,d2497130f391,wmf-config/InitialiseSettings.php,"GrowthExperiments: enable add link frontend in 7,8th round wikis"
+gawiki,2023-04-12,true,added,d2497130f391,wmf-config/InitialiseSettings.php,"GrowthExperiments: enable add link frontend in 7,8th round wikis"
+gcrwiki,2023-04-12,true,added,d2497130f391,wmf-config/InitialiseSettings.php,"GrowthExperiments: enable add link frontend in 7,8th round wikis"
+gdwiki,2023-04-12,true,added,d2497130f391,wmf-config/InitialiseSettings.php,"GrowthExperiments: enable add link frontend in 7,8th round wikis"
+glkwiki,2023-04-12,true,added,d2497130f391,wmf-config/InitialiseSettings.php,"GrowthExperiments: enable add link frontend in 7,8th round wikis"
+glwiki,2023-04-12,true,added,d2497130f391,wmf-config/InitialiseSettings.php,"GrowthExperiments: enable add link frontend in 7,8th round wikis"
+gnwiki,2023-04-12,true,added,d2497130f391,wmf-config/InitialiseSettings.php,"GrowthExperiments: enable add link frontend in 7,8th round wikis"
+gomwiki,2023-04-12,true,added,d2497130f391,wmf-config/InitialiseSettings.php,"GrowthExperiments: enable add link frontend in 7,8th round wikis"
+gotwiki,2023-04-12,true,added,d2497130f391,wmf-config/InitialiseSettings.php,"GrowthExperiments: enable add link frontend in 7,8th round wikis"
+guwiki,2023-04-12,true,added,d2497130f391,wmf-config/InitialiseSettings.php,"GrowthExperiments: enable add link frontend in 7,8th round wikis"
+gvwiki,2023-04-12,true,added,d2497130f391,wmf-config/InitialiseSettings.php,"GrowthExperiments: enable add link frontend in 7,8th round wikis"
+tumwiki,2023-04-12,true,added,d2497130f391,wmf-config/InitialiseSettings.php,"GrowthExperiments: enable add link frontend in 7,8th round wikis"
+gorwiki,2023-05-17,true,added,a04c42bc4778,wmf-config/InitialiseSettings.php,GrowthExperiments: enable add link frontend in 9th round wikis
+hakwiki,2023-05-17,true,added,a04c42bc4778,wmf-config/InitialiseSettings.php,GrowthExperiments: enable add link frontend in 9th round wikis
+hawiki,2023-05-17,true,added,a04c42bc4778,wmf-config/InitialiseSettings.php,GrowthExperiments: enable add link frontend in 9th round wikis
+hawwiki,2023-05-17,true,added,a04c42bc4778,wmf-config/InitialiseSettings.php,GrowthExperiments: enable add link frontend in 9th round wikis
+hifwiki,2023-05-17,true,added,a04c42bc4778,wmf-config/InitialiseSettings.php,GrowthExperiments: enable add link frontend in 9th round wikis
+hrwiki,2023-05-17,true,added,a04c42bc4778,wmf-config/InitialiseSettings.php,GrowthExperiments: enable add link frontend in 9th round wikis
+hsbwiki,2023-05-17,true,added,a04c42bc4778,wmf-config/InitialiseSettings.php,GrowthExperiments: enable add link frontend in 9th round wikis
+htwiki,2023-05-17,true,added,a04c42bc4778,wmf-config/InitialiseSettings.php,GrowthExperiments: enable add link frontend in 9th round wikis
+hywwiki,2023-05-17,false,added,a04c42bc4778,wmf-config/InitialiseSettings.php,GrowthExperiments: enable add link frontend in 9th round wikis
+iawiki,2023-05-17,true,added,a04c42bc4778,wmf-config/InitialiseSettings.php,GrowthExperiments: enable add link frontend in 9th round wikis
+iewiki,2023-05-17,true,added,a04c42bc4778,wmf-config/InitialiseSettings.php,GrowthExperiments: enable add link frontend in 9th round wikis
+igwiki,2023-05-17,true,added,a04c42bc4778,wmf-config/InitialiseSettings.php,GrowthExperiments: enable add link frontend in 9th round wikis
+ikwiki,2023-05-17,false,added,a04c42bc4778,wmf-config/InitialiseSettings.php,GrowthExperiments: enable add link frontend in 9th round wikis
+ilowiki,2023-05-17,true,added,a04c42bc4778,wmf-config/InitialiseSettings.php,GrowthExperiments: enable add link frontend in 9th round wikis
+inhwiki,2023-05-17,true,added,a04c42bc4778,wmf-config/InitialiseSettings.php,GrowthExperiments: enable add link frontend in 9th round wikis
+iowiki,2023-05-17,true,added,a04c42bc4778,wmf-config/InitialiseSettings.php,GrowthExperiments: enable add link frontend in 9th round wikis
+iswiki,2023-05-17,true,added,a04c42bc4778,wmf-config/InitialiseSettings.php,GrowthExperiments: enable add link frontend in 9th round wikis
+iuwiki,2023-05-17,true,added,a04c42bc4778,wmf-config/InitialiseSettings.php,GrowthExperiments: enable add link frontend in 9th round wikis
+jamwiki,2023-05-17,true,added,a04c42bc4778,wmf-config/InitialiseSettings.php,GrowthExperiments: enable add link frontend in 9th round wikis
+jbo,2023-05-17,false,added,a04c42bc4778,wmf-config/InitialiseSettings.php,GrowthExperiments: enable add link frontend in 9th round wikis
+jvwiki,2023-05-17,true,added,a04c42bc4778,wmf-config/InitialiseSettings.php,GrowthExperiments: enable add link frontend in 9th round wikis
+jbo,2023-05-17,,removed,082d6cf02a4c,wmf-config/InitialiseSettings.php,GrowthExperiments: amend wrong wiki prefix for jbowiki
+jbowiki,2023-05-17,false,added,082d6cf02a4c,wmf-config/InitialiseSettings.php,GrowthExperiments: amend wrong wiki prefix for jbowiki
+hywiki,2023-08-01,true,added,5bd44e8acd9c,wmf-config/ext-GrowthExperiments.php,GrowthExperiments: enable AddLink task frontend in 10th round of wikis
+kaawiki,2023-08-01,true,added,5bd44e8acd9c,wmf-config/ext-GrowthExperiments.php,GrowthExperiments: enable AddLink task frontend in 10th round of wikis
+kabwiki,2023-08-01,true,added,5bd44e8acd9c,wmf-config/ext-GrowthExperiments.php,GrowthExperiments: enable AddLink task frontend in 10th round of wikis
+kawiki,2023-08-01,true,added,5bd44e8acd9c,wmf-config/ext-GrowthExperiments.php,GrowthExperiments: enable AddLink task frontend in 10th round of wikis
+kbdwiki,2023-08-01,true,added,5bd44e8acd9c,wmf-config/ext-GrowthExperiments.php,GrowthExperiments: enable AddLink task frontend in 10th round of wikis
+kbpwiki,2023-08-01,true,added,5bd44e8acd9c,wmf-config/ext-GrowthExperiments.php,GrowthExperiments: enable AddLink task frontend in 10th round of wikis
+kgwiki,2023-08-01,false,added,5bd44e8acd9c,wmf-config/ext-GrowthExperiments.php,GrowthExperiments: enable AddLink task frontend in 10th round of wikis
+kiwiki,2023-08-01,true,added,5bd44e8acd9c,wmf-config/ext-GrowthExperiments.php,GrowthExperiments: enable AddLink task frontend in 10th round of wikis
+kkwiki,2023-08-01,true,added,5bd44e8acd9c,wmf-config/ext-GrowthExperiments.php,GrowthExperiments: enable AddLink task frontend in 10th round of wikis
+klwiki,2023-08-01,false,added,5bd44e8acd9c,wmf-config/ext-GrowthExperiments.php,GrowthExperiments: enable AddLink task frontend in 10th round of wikis
+kmwiki,2023-08-01,true,added,5bd44e8acd9c,wmf-config/ext-GrowthExperiments.php,GrowthExperiments: enable AddLink task frontend in 10th round of wikis
+knwiki,2023-08-01,true,added,5bd44e8acd9c,wmf-config/ext-GrowthExperiments.php,GrowthExperiments: enable AddLink task frontend in 10th round of wikis
+koiwiki,2023-08-01,true,added,5bd44e8acd9c,wmf-config/ext-GrowthExperiments.php,GrowthExperiments: enable AddLink task frontend in 10th round of wikis
+krcwiki,2023-08-01,false,added,5bd44e8acd9c,wmf-config/ext-GrowthExperiments.php,GrowthExperiments: enable AddLink task frontend in 10th round of wikis
+kshwiki,2023-08-01,true,added,5bd44e8acd9c,wmf-config/ext-GrowthExperiments.php,GrowthExperiments: enable AddLink task frontend in 10th round of wikis
+kswiki,2023-08-01,true,added,5bd44e8acd9c,wmf-config/ext-GrowthExperiments.php,GrowthExperiments: enable AddLink task frontend in 10th round of wikis
+kuwiki,2023-08-01,true,added,5bd44e8acd9c,wmf-config/ext-GrowthExperiments.php,GrowthExperiments: enable AddLink task frontend in 10th round of wikis
+kvwiki,2023-08-01,true,added,5bd44e8acd9c,wmf-config/ext-GrowthExperiments.php,GrowthExperiments: enable AddLink task frontend in 10th round of wikis
+kwwiki,2023-08-01,true,added,5bd44e8acd9c,wmf-config/ext-GrowthExperiments.php,GrowthExperiments: enable AddLink task frontend in 10th round of wikis
+kywiki,2023-08-01,true,added,5bd44e8acd9c,wmf-config/ext-GrowthExperiments.php,GrowthExperiments: enable AddLink task frontend in 10th round of wikis
+ruwiki,2023-08-16,false,flipped,f9367d4b5498,wmf-config/ext-GrowthExperiments.php,Growth: Temporarily disable link-recommendation frontend
+ladwiki,2023-08-16,true,added,3998bb7178e0,wmf-config/ext-GrowthExperiments.php,GrowthExperiments: enable add a link in 11th round of wikis
+lawiki,2023-08-16,true,added,3998bb7178e0,wmf-config/ext-GrowthExperiments.php,GrowthExperiments: enable add a link in 11th round of wikis
+lbewiki,2023-08-16,true,added,3998bb7178e0,wmf-config/ext-GrowthExperiments.php,GrowthExperiments: enable add a link in 11th round of wikis
+lbwiki,2023-08-16,true,added,3998bb7178e0,wmf-config/ext-GrowthExperiments.php,GrowthExperiments: enable add a link in 11th round of wikis
+lezwiki,2023-08-16,true,added,3998bb7178e0,wmf-config/ext-GrowthExperiments.php,GrowthExperiments: enable add a link in 11th round of wikis
+lfnwiki,2023-08-16,true,added,3998bb7178e0,wmf-config/ext-GrowthExperiments.php,GrowthExperiments: enable add a link in 11th round of wikis
+lgwiki,2023-08-16,true,added,3998bb7178e0,wmf-config/ext-GrowthExperiments.php,GrowthExperiments: enable add a link in 11th round of wikis
+lijwiki,2023-08-16,true,added,3998bb7178e0,wmf-config/ext-GrowthExperiments.php,GrowthExperiments: enable add a link in 11th round of wikis
+liwiki,2023-08-16,true,added,3998bb7178e0,wmf-config/ext-GrowthExperiments.php,GrowthExperiments: enable add a link in 11th round of wikis
+lmowiki,2023-08-16,true,added,3998bb7178e0,wmf-config/ext-GrowthExperiments.php,GrowthExperiments: enable add a link in 11th round of wikis
+lnwiki,2023-08-16,true,added,3998bb7178e0,wmf-config/ext-GrowthExperiments.php,GrowthExperiments: enable add a link in 11th round of wikis
+lowiki,2023-08-16,true,added,3998bb7178e0,wmf-config/ext-GrowthExperiments.php,GrowthExperiments: enable add a link in 11th round of wikis
+ltgwiki,2023-08-16,true,added,3998bb7178e0,wmf-config/ext-GrowthExperiments.php,GrowthExperiments: enable add a link in 11th round of wikis
+ltwiki,2023-08-16,false,added,3998bb7178e0,wmf-config/ext-GrowthExperiments.php,GrowthExperiments: enable add a link in 11th round of wikis
+lvwiki,2023-08-16,true,added,3998bb7178e0,wmf-config/ext-GrowthExperiments.php,GrowthExperiments: enable add a link in 11th round of wikis
+maiwiki,2023-08-16,true,added,3998bb7178e0,wmf-config/ext-GrowthExperiments.php,GrowthExperiments: enable add a link in 11th round of wikis
+map_bmswiki,2023-08-16,true,added,3998bb7178e0,wmf-config/ext-GrowthExperiments.php,GrowthExperiments: enable add a link in 11th round of wikis
+mdfwiki,2023-08-16,true,added,3998bb7178e0,wmf-config/ext-GrowthExperiments.php,GrowthExperiments: enable add a link in 11th round of wikis
+mgwiki,2023-08-16,true,added,3998bb7178e0,wmf-config/ext-GrowthExperiments.php,GrowthExperiments: enable add a link in 11th round of wikis
+ruwiki,2023-08-16,true,flipped,c52e517c436b,wmf-config/ext-GrowthExperiments.php,"Revert ""Growth: Temporarily disable link-recommendation frontend"""
+arwiki,2023-08-17,false,flipped,7961e09df525,wmf-config/ext-GrowthExperiments.php,Growth: Temporarily disable link-recommendation FE on arwiki
+arwiki,2023-08-21,true,flipped,10f451cf1012,wmf-config/ext-GrowthExperiments.php,"Revert ""Growth: Temporarily disable link-recommendation FE on arwiki"""
+aswiki,2023-08-22,false,flipped,2401497cc137,wmf-config/ext-GrowthExperiments.php,GrowthExperiments: turn off AddLink in aswiki
+ganwiki,2023-08-22,false,added,2401497cc137,wmf-config/ext-GrowthExperiments.php,GrowthExperiments: turn off AddLink in aswiki
+mhrwiki,2023-09-06,true,added,cba5a4a3450f,wmf-config/ext-GrowthExperiments.php,GrowthExperiments: enable add a link in 12 and 13th round of wikis
+minwiki,2023-09-06,true,added,cba5a4a3450f,wmf-config/ext-GrowthExperiments.php,GrowthExperiments: enable add a link in 12 and 13th round of wikis
+miwiki,2023-09-06,true,added,cba5a4a3450f,wmf-config/ext-GrowthExperiments.php,GrowthExperiments: enable add a link in 12 and 13th round of wikis
+mkwiki,2023-09-06,true,added,cba5a4a3450f,wmf-config/ext-GrowthExperiments.php,GrowthExperiments: enable add a link in 12 and 13th round of wikis
+mlwiki,2023-09-06,true,added,cba5a4a3450f,wmf-config/ext-GrowthExperiments.php,GrowthExperiments: enable add a link in 12 and 13th round of wikis
+mnwiki,2023-09-06,true,added,cba5a4a3450f,wmf-config/ext-GrowthExperiments.php,GrowthExperiments: enable add a link in 12 and 13th round of wikis
+mrjwiki,2023-09-06,true,added,cba5a4a3450f,wmf-config/ext-GrowthExperiments.php,GrowthExperiments: enable add a link in 12 and 13th round of wikis
+mrwiki,2023-09-06,true,added,cba5a4a3450f,wmf-config/ext-GrowthExperiments.php,GrowthExperiments: enable add a link in 12 and 13th round of wikis
+mswiki,2023-09-06,true,added,cba5a4a3450f,wmf-config/ext-GrowthExperiments.php,GrowthExperiments: enable add a link in 12 and 13th round of wikis
+mtwiki,2023-09-06,true,added,cba5a4a3450f,wmf-config/ext-GrowthExperiments.php,GrowthExperiments: enable add a link in 12 and 13th round of wikis
+mwlwiki,2023-09-06,true,added,cba5a4a3450f,wmf-config/ext-GrowthExperiments.php,GrowthExperiments: enable add a link in 12 and 13th round of wikis
+myvwiki,2023-09-06,true,added,cba5a4a3450f,wmf-config/ext-GrowthExperiments.php,GrowthExperiments: enable add a link in 12 and 13th round of wikis
+mznwiki,2023-09-06,true,added,cba5a4a3450f,wmf-config/ext-GrowthExperiments.php,GrowthExperiments: enable add a link in 12 and 13th round of wikis
+nahwiki,2023-09-06,true,added,cba5a4a3450f,wmf-config/ext-GrowthExperiments.php,GrowthExperiments: enable add a link in 12 and 13th round of wikis
+napwiki,2023-09-06,true,added,cba5a4a3450f,wmf-config/ext-GrowthExperiments.php,GrowthExperiments: enable add a link in 12 and 13th round of wikis
+nawiki,2023-09-06,false,added,cba5a4a3450f,wmf-config/ext-GrowthExperiments.php,GrowthExperiments: enable add a link in 12 and 13th round of wikis
+nds_nlwiki,2023-09-06,true,added,cba5a4a3450f,wmf-config/ext-GrowthExperiments.php,GrowthExperiments: enable add a link in 12 and 13th round of wikis
+ndswiki,2023-09-06,true,added,cba5a4a3450f,wmf-config/ext-GrowthExperiments.php,GrowthExperiments: enable add a link in 12 and 13th round of wikis
+newiki,2023-09-06,true,added,cba5a4a3450f,wmf-config/ext-GrowthExperiments.php,GrowthExperiments: enable add a link in 12 and 13th round of wikis
+newwiki,2023-09-06,true,added,cba5a4a3450f,wmf-config/ext-GrowthExperiments.php,GrowthExperiments: enable add a link in 12 and 13th round of wikis
+nnwiki,2023-09-06,true,added,cba5a4a3450f,wmf-config/ext-GrowthExperiments.php,GrowthExperiments: enable add a link in 12 and 13th round of wikis
+novwiki,2023-09-06,false,added,cba5a4a3450f,wmf-config/ext-GrowthExperiments.php,GrowthExperiments: enable add a link in 12 and 13th round of wikis
+nqowiki,2023-09-06,true,added,cba5a4a3450f,wmf-config/ext-GrowthExperiments.php,GrowthExperiments: enable add a link in 12 and 13th round of wikis
+nrmwiki,2023-09-06,false,added,cba5a4a3450f,wmf-config/ext-GrowthExperiments.php,GrowthExperiments: enable add a link in 12 and 13th round of wikis
+nsowiki,2023-09-06,true,added,cba5a4a3450f,wmf-config/ext-GrowthExperiments.php,GrowthExperiments: enable add a link in 12 and 13th round of wikis
+nvwiki,2023-09-06,false,added,cba5a4a3450f,wmf-config/ext-GrowthExperiments.php,GrowthExperiments: enable add a link in 12 and 13th round of wikis
+nywiki,2023-09-06,true,added,cba5a4a3450f,wmf-config/ext-GrowthExperiments.php,GrowthExperiments: enable add a link in 12 and 13th round of wikis
+ocwiki,2023-09-06,true,added,cba5a4a3450f,wmf-config/ext-GrowthExperiments.php,GrowthExperiments: enable add a link in 12 and 13th round of wikis
+olowiki,2023-09-06,true,added,cba5a4a3450f,wmf-config/ext-GrowthExperiments.php,GrowthExperiments: enable add a link in 12 and 13th round of wikis
+omwiki,2023-09-06,true,added,cba5a4a3450f,wmf-config/ext-GrowthExperiments.php,GrowthExperiments: enable add a link in 12 and 13th round of wikis
+orwiki,2023-09-06,true,added,cba5a4a3450f,wmf-config/ext-GrowthExperiments.php,GrowthExperiments: enable add a link in 12 and 13th round of wikis
+oswiki,2023-09-06,true,added,cba5a4a3450f,wmf-config/ext-GrowthExperiments.php,GrowthExperiments: enable add a link in 12 and 13th round of wikis
+pagwiki,2023-09-06,true,added,cba5a4a3450f,wmf-config/ext-GrowthExperiments.php,GrowthExperiments: enable add a link in 12 and 13th round of wikis
+pamwiki,2023-09-06,true,added,cba5a4a3450f,wmf-config/ext-GrowthExperiments.php,GrowthExperiments: enable add a link in 12 and 13th round of wikis
+papwiki,2023-09-06,true,added,cba5a4a3450f,wmf-config/ext-GrowthExperiments.php,GrowthExperiments: enable add a link in 12 and 13th round of wikis
+pawiki,2023-09-06,true,added,cba5a4a3450f,wmf-config/ext-GrowthExperiments.php,GrowthExperiments: enable add a link in 12 and 13th round of wikis
+pcdwiki,2023-09-06,true,added,cba5a4a3450f,wmf-config/ext-GrowthExperiments.php,GrowthExperiments: enable add a link in 12 and 13th round of wikis
+pdcwiki,2023-09-06,true,added,cba5a4a3450f,wmf-config/ext-GrowthExperiments.php,GrowthExperiments: enable add a link in 12 and 13th round of wikis
+pflwiki,2023-09-06,true,added,cba5a4a3450f,wmf-config/ext-GrowthExperiments.php,GrowthExperiments: enable add a link in 12 and 13th round of wikis
+pihwiki,2023-09-06,true,added,cba5a4a3450f,wmf-config/ext-GrowthExperiments.php,GrowthExperiments: enable add a link in 12 and 13th round of wikis
+piwiki,2023-09-06,false,added,cba5a4a3450f,wmf-config/ext-GrowthExperiments.php,GrowthExperiments: enable add a link in 12 and 13th round of wikis
+pmswiki,2023-09-06,true,added,cba5a4a3450f,wmf-config/ext-GrowthExperiments.php,GrowthExperiments: enable add a link in 12 and 13th round of wikis
+pnbwiki,2023-09-06,true,added,cba5a4a3450f,wmf-config/ext-GrowthExperiments.php,GrowthExperiments: enable add a link in 12 and 13th round of wikis
+pntwiki,2023-09-06,true,added,cba5a4a3450f,wmf-config/ext-GrowthExperiments.php,GrowthExperiments: enable add a link in 12 and 13th round of wikis
+pswiki,2023-09-06,true,added,cba5a4a3450f,wmf-config/ext-GrowthExperiments.php,GrowthExperiments: enable add a link in 12 and 13th round of wikis
+swwiki,2023-09-06,true,added,cba5a4a3450f,wmf-config/ext-GrowthExperiments.php,GrowthExperiments: enable add a link in 12 and 13th round of wikis
+warwiki,2023-10-11,true,added,8ef4a0334750,wmf-config/ext-GrowthExperiments.php,GrowthExperiments: enable AddLink frontend 14th round of wikis
+wawiki,2023-10-11,true,added,8ef4a0334750,wmf-config/ext-GrowthExperiments.php,GrowthExperiments: enable AddLink frontend 14th round of wikis
+wowiki,2023-10-11,true,added,8ef4a0334750,wmf-config/ext-GrowthExperiments.php,GrowthExperiments: enable AddLink frontend 14th round of wikis
+xalwiki,2023-10-11,true,added,8ef4a0334750,wmf-config/ext-GrowthExperiments.php,GrowthExperiments: enable AddLink frontend 14th round of wikis
+xhwiki,2023-10-11,true,added,8ef4a0334750,wmf-config/ext-GrowthExperiments.php,GrowthExperiments: enable AddLink frontend 14th round of wikis
+xmfwiki,2023-10-11,true,added,8ef4a0334750,wmf-config/ext-GrowthExperiments.php,GrowthExperiments: enable AddLink frontend 14th round of wikis
+yiwiki,2023-10-11,true,added,8ef4a0334750,wmf-config/ext-GrowthExperiments.php,GrowthExperiments: enable AddLink frontend 14th round of wikis
+yowiki,2023-10-11,true,added,8ef4a0334750,wmf-config/ext-GrowthExperiments.php,GrowthExperiments: enable AddLink frontend 14th round of wikis
+zawiki,2023-10-11,true,added,8ef4a0334750,wmf-config/ext-GrowthExperiments.php,GrowthExperiments: enable AddLink frontend 14th round of wikis
+zeawiki,2023-10-11,true,added,8ef4a0334750,wmf-config/ext-GrowthExperiments.php,GrowthExperiments: enable AddLink frontend 14th round of wikis
+zh_min_nanwiki,2023-10-11,true,added,8ef4a0334750,wmf-config/ext-GrowthExperiments.php,GrowthExperiments: enable AddLink frontend 14th round of wikis
+zuwiki,2023-10-11,true,added,8ef4a0334750,wmf-config/ext-GrowthExperiments.php,GrowthExperiments: enable AddLink frontend 14th round of wikis
+smwiki,2023-11-27,true,added,c85b23d511ad,wmf-config/ext-GrowthExperiments.php,"GrowthExperiments: enable AddLink frontend for 16,17th rounds of wikis"
+sowiki,2023-11-27,true,added,c85b23d511ad,wmf-config/ext-GrowthExperiments.php,"GrowthExperiments: enable AddLink frontend for 16,17th rounds of wikis"
+sqwiki,2023-11-27,true,added,c85b23d511ad,wmf-config/ext-GrowthExperiments.php,"GrowthExperiments: enable AddLink frontend for 16,17th rounds of wikis"
+srnwiki,2023-11-27,true,added,c85b23d511ad,wmf-config/ext-GrowthExperiments.php,"GrowthExperiments: enable AddLink frontend for 16,17th rounds of wikis"
+srwiki,2023-11-27,true,added,c85b23d511ad,wmf-config/ext-GrowthExperiments.php,"GrowthExperiments: enable AddLink frontend for 16,17th rounds of wikis"
+sswiki,2023-11-27,true,added,c85b23d511ad,wmf-config/ext-GrowthExperiments.php,"GrowthExperiments: enable AddLink frontend for 16,17th rounds of wikis"
+stqwiki,2023-11-27,true,added,c85b23d511ad,wmf-config/ext-GrowthExperiments.php,"GrowthExperiments: enable AddLink frontend for 16,17th rounds of wikis"
+stwiki,2023-11-27,true,added,c85b23d511ad,wmf-config/ext-GrowthExperiments.php,"GrowthExperiments: enable AddLink frontend for 16,17th rounds of wikis"
+suwiki,2023-11-27,true,added,c85b23d511ad,wmf-config/ext-GrowthExperiments.php,"GrowthExperiments: enable AddLink frontend for 16,17th rounds of wikis"
+szlwiki,2023-11-27,true,added,c85b23d511ad,wmf-config/ext-GrowthExperiments.php,"GrowthExperiments: enable AddLink frontend for 16,17th rounds of wikis"
+tawiki,2023-11-27,true,added,c85b23d511ad,wmf-config/ext-GrowthExperiments.php,"GrowthExperiments: enable AddLink frontend for 16,17th rounds of wikis"
+tcywiki,2023-11-27,true,added,c85b23d511ad,wmf-config/ext-GrowthExperiments.php,"GrowthExperiments: enable AddLink frontend for 16,17th rounds of wikis"
+tetwiki,2023-11-27,true,added,c85b23d511ad,wmf-config/ext-GrowthExperiments.php,"GrowthExperiments: enable AddLink frontend for 16,17th rounds of wikis"
+tewiki,2023-11-27,true,added,c85b23d511ad,wmf-config/ext-GrowthExperiments.php,"GrowthExperiments: enable AddLink frontend for 16,17th rounds of wikis"
+tgwiki,2023-11-27,true,added,c85b23d511ad,wmf-config/ext-GrowthExperiments.php,"GrowthExperiments: enable AddLink frontend for 16,17th rounds of wikis"
+thwiki,2023-11-27,true,added,c85b23d511ad,wmf-config/ext-GrowthExperiments.php,"GrowthExperiments: enable AddLink frontend for 16,17th rounds of wikis"
+tkwiki,2023-11-27,true,added,c85b23d511ad,wmf-config/ext-GrowthExperiments.php,"GrowthExperiments: enable AddLink frontend for 16,17th rounds of wikis"
+tlwiki,2023-11-27,true,added,c85b23d511ad,wmf-config/ext-GrowthExperiments.php,"GrowthExperiments: enable AddLink frontend for 16,17th rounds of wikis"
+tnwiki,2023-11-27,true,added,c85b23d511ad,wmf-config/ext-GrowthExperiments.php,"GrowthExperiments: enable AddLink frontend for 16,17th rounds of wikis"
+towiki,2023-11-27,true,added,c85b23d511ad,wmf-config/ext-GrowthExperiments.php,"GrowthExperiments: enable AddLink frontend for 16,17th rounds of wikis"
+tpiwiki,2023-11-27,true,added,c85b23d511ad,wmf-config/ext-GrowthExperiments.php,"GrowthExperiments: enable AddLink frontend for 16,17th rounds of wikis"
+trwiki,2023-11-27,true,added,c85b23d511ad,wmf-config/ext-GrowthExperiments.php,"GrowthExperiments: enable AddLink frontend for 16,17th rounds of wikis"
+tswiki,2023-11-27,true,added,c85b23d511ad,wmf-config/ext-GrowthExperiments.php,"GrowthExperiments: enable AddLink frontend for 16,17th rounds of wikis"
+ttwiki,2023-11-27,true,added,c85b23d511ad,wmf-config/ext-GrowthExperiments.php,"GrowthExperiments: enable AddLink frontend for 16,17th rounds of wikis"
+twwiki,2023-11-27,true,added,c85b23d511ad,wmf-config/ext-GrowthExperiments.php,"GrowthExperiments: enable AddLink frontend for 16,17th rounds of wikis"
+tyvwiki,2023-11-27,true,added,c85b23d511ad,wmf-config/ext-GrowthExperiments.php,"GrowthExperiments: enable AddLink frontend for 16,17th rounds of wikis"
+tywiki,2023-11-27,true,added,c85b23d511ad,wmf-config/ext-GrowthExperiments.php,"GrowthExperiments: enable AddLink frontend for 16,17th rounds of wikis"
+udmwiki,2023-11-27,true,added,c85b23d511ad,wmf-config/ext-GrowthExperiments.php,"GrowthExperiments: enable AddLink frontend for 16,17th rounds of wikis"
+ugwiki,2023-11-27,true,added,c85b23d511ad,wmf-config/ext-GrowthExperiments.php,"GrowthExperiments: enable AddLink frontend for 16,17th rounds of wikis"
+uzwiki,2023-11-27,true,added,c85b23d511ad,wmf-config/ext-GrowthExperiments.php,"GrowthExperiments: enable AddLink frontend for 16,17th rounds of wikis"
+vecwiki,2023-11-27,true,added,c85b23d511ad,wmf-config/ext-GrowthExperiments.php,"GrowthExperiments: enable AddLink frontend for 16,17th rounds of wikis"
+vepwiki,2023-11-27,true,added,c85b23d511ad,wmf-config/ext-GrowthExperiments.php,"GrowthExperiments: enable AddLink frontend for 16,17th rounds of wikis"
+vewiki,2023-11-27,true,added,c85b23d511ad,wmf-config/ext-GrowthExperiments.php,"GrowthExperiments: enable AddLink frontend for 16,17th rounds of wikis"
+vlswiki,2023-11-27,true,added,c85b23d511ad,wmf-config/ext-GrowthExperiments.php,"GrowthExperiments: enable AddLink frontend for 16,17th rounds of wikis"
+vowiki,2023-11-27,true,added,c85b23d511ad,wmf-config/ext-GrowthExperiments.php,"GrowthExperiments: enable AddLink frontend for 16,17th rounds of wikis"
+quwiki,2023-11-27,true,added,736b60e2c33b,wmf-config/ext-GrowthExperiments.php,GrowthExperiments: enable frontend for 15th round of wikis
+rmwiki,2023-11-27,true,added,736b60e2c33b,wmf-config/ext-GrowthExperiments.php,GrowthExperiments: enable frontend for 15th round of wikis
+rmywiki,2023-11-27,true,added,736b60e2c33b,wmf-config/ext-GrowthExperiments.php,GrowthExperiments: enable frontend for 15th round of wikis
+rnwiki,2023-11-27,true,added,736b60e2c33b,wmf-config/ext-GrowthExperiments.php,GrowthExperiments: enable frontend for 15th round of wikis
+roa_rupwiki,2023-11-27,true,added,736b60e2c33b,wmf-config/ext-GrowthExperiments.php,GrowthExperiments: enable frontend for 15th round of wikis
+roa_tarawiki,2023-11-27,true,added,736b60e2c33b,wmf-config/ext-GrowthExperiments.php,GrowthExperiments: enable frontend for 15th round of wikis
+ruewiki,2023-11-27,true,added,736b60e2c33b,wmf-config/ext-GrowthExperiments.php,GrowthExperiments: enable frontend for 15th round of wikis
+rwwiki,2023-11-27,true,added,736b60e2c33b,wmf-config/ext-GrowthExperiments.php,GrowthExperiments: enable frontend for 15th round of wikis
+sahwiki,2023-11-27,true,added,736b60e2c33b,wmf-config/ext-GrowthExperiments.php,GrowthExperiments: enable frontend for 15th round of wikis
+satwiki,2023-11-27,true,added,736b60e2c33b,wmf-config/ext-GrowthExperiments.php,GrowthExperiments: enable frontend for 15th round of wikis
+sawiki,2023-11-27,true,added,736b60e2c33b,wmf-config/ext-GrowthExperiments.php,GrowthExperiments: enable frontend for 15th round of wikis
+scnwiki,2023-11-27,true,added,736b60e2c33b,wmf-config/ext-GrowthExperiments.php,GrowthExperiments: enable frontend for 15th round of wikis
+scowiki,2023-11-27,true,added,736b60e2c33b,wmf-config/ext-GrowthExperiments.php,GrowthExperiments: enable frontend for 15th round of wikis
+scwiki,2023-11-27,true,added,736b60e2c33b,wmf-config/ext-GrowthExperiments.php,GrowthExperiments: enable frontend for 15th round of wikis
+sdwiki,2023-11-27,true,added,736b60e2c33b,wmf-config/ext-GrowthExperiments.php,GrowthExperiments: enable frontend for 15th round of wikis
+sewiki,2023-11-27,true,added,736b60e2c33b,wmf-config/ext-GrowthExperiments.php,GrowthExperiments: enable frontend for 15th round of wikis
+sgwiki,2023-11-27,true,added,736b60e2c33b,wmf-config/ext-GrowthExperiments.php,GrowthExperiments: enable frontend for 15th round of wikis
+shwiki,2023-11-27,true,added,736b60e2c33b,wmf-config/ext-GrowthExperiments.php,GrowthExperiments: enable frontend for 15th round of wikis
+siwiki,2023-11-27,true,added,736b60e2c33b,wmf-config/ext-GrowthExperiments.php,GrowthExperiments: enable frontend for 15th round of wikis
+skwiki,2023-11-27,true,added,736b60e2c33b,wmf-config/ext-GrowthExperiments.php,GrowthExperiments: enable frontend for 15th round of wikis
+slwiki,2023-11-27,true,added,736b60e2c33b,wmf-config/ext-GrowthExperiments.php,GrowthExperiments: enable frontend for 15th round of wikis
+hywwiki,2024-07-30,,removed,5c27182ff466,wmf-config/ext-GrowthExperiments.php,[Growth] hywwiki: Disable Add link backend
+enwiki,2024-08-06,true,added,93c5a325bd3e,wmf-config/ext-GrowthExperiments.php,[Growth] enwiki: Enable frontend for Add Link
+dewiki,2024-08-12,true,flipped,bbdfad06a95c,wmf-config/ext-GrowthExperiments.php,[Growth] dewiki: Enable frontend for Add Link
+dewiki,2024-08-12,false,flipped,4a1eb1f898f5,wmf-config/ext-GrowthExperiments.php,"Revert ""[Growth] dewiki: Enable frontend for Add Link"""
+dewiki,2024-08-12,true,flipped,7e5d8b72ea4b,wmf-config/ext-GrowthExperiments.php,[Growth] dewiki: Enable frontend for Add Link
+jawiki,2025-12-02,true,added,b8d65c2c6277,wmf-config/ext-GrowthExperiments.php,[Growth] Enable Add Link for 3 wikis
+urwiki,2025-12-02,true,added,b8d65c2c6277,wmf-config/ext-GrowthExperiments.php,[Growth] Enable Add Link for 3 wikis
+zhwiki,2025-12-02,true,added,b8d65c2c6277,wmf-config/ext-GrowthExperiments.php,[Growth] Enable Add Link for 3 wikis
+crwiki,2025-12-03,,removed,31654b5f726a,wmf-config/ext-GrowthExperiments.php,Close crwiki
+klwiki,2025-12-03,,removed,b3f954ac7ebb,wmf-config/ext-GrowthExperiments.php,Close klwiki
+altwiki,2025-12-11,true,added,7219224c3f28,wmf-config/ext-GrowthExperiments.php,[Growth] Enable Add Link backend on a handful of wikis
+avkwiki,2025-12-11,true,added,7219224c3f28,wmf-config/ext-GrowthExperiments.php,[Growth] Enable Add Link backend on a handful of wikis
+awawiki,2025-12-11,true,added,7219224c3f28,wmf-config/ext-GrowthExperiments.php,[Growth] Enable Add Link backend on a handful of wikis
+blkwiki,2025-12-11,true,added,7219224c3f28,wmf-config/ext-GrowthExperiments.php,[Growth] Enable Add Link backend on a handful of wikis
+bowiki,2025-12-11,true,added,7219224c3f28,wmf-config/ext-GrowthExperiments.php,[Growth] Enable Add Link backend on a handful of wikis
+dagwiki,2025-12-11,true,added,7219224c3f28,wmf-config/ext-GrowthExperiments.php,[Growth] Enable Add Link backend on a handful of wikis
+diqwiki,2025-12-11,true,added,7219224c3f28,wmf-config/ext-GrowthExperiments.php,[Growth] Enable Add Link backend on a handful of wikis
+dtywiki,2025-12-11,true,added,7219224c3f28,wmf-config/ext-GrowthExperiments.php,[Growth] Enable Add Link backend on a handful of wikis
+dvwiki,2025-12-11,true,added,7219224c3f28,wmf-config/ext-GrowthExperiments.php,[Growth] Enable Add Link backend on a handful of wikis
+fywiki,2025-12-11,true,added,7219224c3f28,wmf-config/ext-GrowthExperiments.php,[Growth] Enable Add Link backend on a handful of wikis
+ganwiki,2025-12-11,true,flipped,7219224c3f28,wmf-config/ext-GrowthExperiments.php,[Growth] Enable Add Link backend on a handful of wikis
+gucwiki,2025-12-11,true,added,7219224c3f28,wmf-config/ext-GrowthExperiments.php,[Growth] Enable Add Link backend on a handful of wikis
+gurwiki,2025-12-11,true,added,7219224c3f28,wmf-config/ext-GrowthExperiments.php,[Growth] Enable Add Link backend on a handful of wikis
+guwwiki,2025-12-11,true,added,7219224c3f28,wmf-config/ext-GrowthExperiments.php,[Growth] Enable Add Link backend on a handful of wikis
+hywwiki,2025-12-11,true,added,7219224c3f28,wmf-config/ext-GrowthExperiments.php,[Growth] Enable Add Link backend on a handful of wikis
+kcgwiki,2025-12-11,true,added,7219224c3f28,wmf-config/ext-GrowthExperiments.php,[Growth] Enable Add Link backend on a handful of wikis
+krcwiki,2025-12-11,true,flipped,7219224c3f28,wmf-config/ext-GrowthExperiments.php,[Growth] Enable Add Link backend on a handful of wikis
+lldwiki,2025-12-11,true,added,7219224c3f28,wmf-config/ext-GrowthExperiments.php,[Growth] Enable Add Link backend on a handful of wikis
+madwiki,2025-12-11,true,added,7219224c3f28,wmf-config/ext-GrowthExperiments.php,[Growth] Enable Add Link backend on a handful of wikis
+mniwiki,2025-12-11,true,added,7219224c3f28,wmf-config/ext-GrowthExperiments.php,[Growth] Enable Add Link backend on a handful of wikis
+mnwwiki,2025-12-11,true,added,7219224c3f28,wmf-config/ext-GrowthExperiments.php,[Growth] Enable Add Link backend on a handful of wikis
+mywiki,2025-12-11,true,added,7219224c3f28,wmf-config/ext-GrowthExperiments.php,[Growth] Enable Add Link backend on a handful of wikis
+niawiki,2025-12-11,true,added,7219224c3f28,wmf-config/ext-GrowthExperiments.php,[Growth] Enable Add Link backend on a handful of wikis
+pcmwiki,2025-12-11,true,added,7219224c3f28,wmf-config/ext-GrowthExperiments.php,[Growth] Enable Add Link backend on a handful of wikis
+pwnwiki,2025-12-11,true,added,7219224c3f28,wmf-config/ext-GrowthExperiments.php,[Growth] Enable Add Link backend on a handful of wikis
+shiwiki,2025-12-11,true,added,7219224c3f28,wmf-config/ext-GrowthExperiments.php,[Growth] Enable Add Link backend on a handful of wikis
+shnwiki,2025-12-11,true,added,7219224c3f28,wmf-config/ext-GrowthExperiments.php,[Growth] Enable Add Link backend on a handful of wikis
+skrwiki,2025-12-11,true,added,7219224c3f28,wmf-config/ext-GrowthExperiments.php,[Growth] Enable Add Link backend on a handful of wikis
+smnwiki,2025-12-11,true,added,7219224c3f28,wmf-config/ext-GrowthExperiments.php,[Growth] Enable Add Link backend on a handful of wikis
+szywiki,2025-12-11,true,added,7219224c3f28,wmf-config/ext-GrowthExperiments.php,[Growth] Enable Add Link backend on a handful of wikis
+taywiki,2025-12-11,true,added,7219224c3f28,wmf-config/ext-GrowthExperiments.php,[Growth] Enable Add Link backend on a handful of wikis
+tiwiki,2025-12-11,true,added,7219224c3f28,wmf-config/ext-GrowthExperiments.php,[Growth] Enable Add Link backend on a handful of wikis
+wuuwiki,2025-12-11,true,added,7219224c3f28,wmf-config/ext-GrowthExperiments.php,[Growth] Enable Add Link backend on a handful of wikis

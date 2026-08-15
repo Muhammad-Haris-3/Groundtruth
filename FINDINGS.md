@@ -119,6 +119,80 @@ varying intensity, and the honest description of the result is an effect of
 
 It also reinforces §7.1: another reason to expect a number below the trial's.
 
+## F-6 — Treatment dates: committer date, not author date
+
+Recovered from `wgGELinkRecommendationsFrontendEnabled` across both config files:
+**300 wikis, 20 distinct enable dates, 2021-01-25 to 2025-12-11.**
+
+The first attempt used git's **author** date and was wrong by up to two years.
+Twenty-three wikis came out enabled in early 2020, before the flag existed at
+all, on commits like
+
+| commit | authored | landed | subject |
+|---|---|---|---|
+| `368e27930` | 2020-02-27 | **2022-01-19** | Drop the 'cloudadmin' user group |
+| `675a801f6` | 2020-04-29 | **2022-05-23** | Drop CodeReview, Part II |
+
+Neither has anything to do with Growth. They are long-lived patches that
+happened to be the commit at which those wikis were first observed.
+
+An author date is when somebody wrote a patch; a committer date is when it
+entered the branch, which is when it deployed. The visible symptom was a
+nonsense date, but the damaging one was silent: the state machine sorts commits
+into order, so a mis-sorted history compares every state against the wrong
+predecessor. Switching to `%cd` and sorting by `%ct` took the event count from
+2,755 to **331** — the surplus was the machine thrashing between out-of-order
+states.
+
+With the fix, the earliest enable is **2021-01-25**, five days after the flag was
+introduced on 2021-01-20. That agreement is the check that the dates are real.
+
+### Seven wikis were enabled and then disabled
+
+`arwiki`, `aswiki`, `dewiki`, `ganwiki`, `hywwiki`, `krcwiki`, `ruwiki`.
+
+Callaway–Sant'Anna assumes treatment is **absorbing** — once treated, always
+treated. These seven are not, and nothing in the round tasks says so. `arwiki`
+and `ruwiki` are already excluded as trial wikis (E-1) and `dewiki` is round 18,
+but `aswiki`, `ganwiki`, `hywwiki` and `krcwiki` would otherwise have entered the
+panel as ordinary staggered adopters and quietly violated the assumption.
+
+They are excluded. Reversal is recorded in `data/treatment_dates.csv` as
+`later_disabled`, so the exclusion is checkable rather than asserted.
+
+## F-7 — The two sources agree, including on their own exceptions
+
+The config history and the Phabricator rounds are independent: one is the switch,
+the other is the discussion. They were compared before either was trusted.
+
+**Round 8, documented as 12 April 2023.** 18 of 22 listed wikis are enabled in
+the config on exactly that date. Every one of the four that is not has a
+documented reason:
+
+- `gor` — "except for gorwiki which will be deployed within T308134 on May 17th".
+  The config enables `gor` on **2023-05-17**, the round 9 date, exactly as stated
+- `fy` — T325521, "UnicodeEncodeError thrown by Add-A-Link training pipeline for
+  fywiki model". The model failed, so the wiki was never switched on (F-3)
+- `gan` — in the enabled-then-disabled set (F-6)
+- `fiu-vro` — present, under the database name `fiu_vro`
+
+**Round 9, documented as 17 May 2023.** 17 of 21 match, plus `gor` arriving from
+round 8. The four absent are `hy`, `hyw`, and — `ik` and `jbo`, the two the task
+itself records as excluded for technical issues.
+
+Two independent records agreeing on the dates, and on which wikis did *not*
+follow them, is the strongest evidence available here that the treatment variable
+is right. It also confirms F-2 from the other direction: `tum`, described as
+"moved to an earlier batch as they are interested by the feature", is enabled on
+the round 8 date rather than round 17's.
+
+### A naming difference that must be normalised
+
+Phabricator writes language codes (`fiu-vro`, `zh-min-nan`); the config writes
+database names (`fiu_vro`, `zh_min_nanwiki`). Hyphen against underscore, and a
+`wiki` suffix. Joining the two sources without normalising drops exactly the
+hyphenated wikis and does so silently.
+
 ## F-5 — An ambiguity in the pre-registration's own wording
 
 §2 says "The assumption is not claimed for rounds 1–7 ... §4 excludes them." §4
