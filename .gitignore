@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.venv/
+
+# Outcome data. Large, re-downloadable, and must never be what a reader trusts.
+data/mediawiki_history/
