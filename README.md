@@ -32,16 +32,17 @@ and the known answer, and an account of why that distance is what it is.**
 
 ## Status
 
-**M2 complete — the outcome panel is built: 2,046 wiki-months, 2.9M accounts.**
-It carries no treatment column; M3 joins it.
+**M3 complete — the estimate is committed.** On the wikis where identification
+is defensible, the effect on activation is not distinguishable from zero. M4
+decides whether it may be called causal at all.
 
 | Milestone | Question | State |
 |---|---|---|
 | **M0** | Can treatment be established, and is its timing defensible? | ✅ Complete |
 | **M1** | Which wikis are in, by rules fixed before outcomes? | ✅ Complete |
 | **M2** | Can the trial's four outcomes be rebuilt from public dumps? | ✅ Complete |
-| M3 | What is the effect? | Next |
-| M4 | Does it survive attack? | |
+| **M3** | What is the effect? | ✅ Complete |
+| M4 | Does it survive attack? | Next |
 | M5 | How close is it to the trial, and why? | |
 
 ---
