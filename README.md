@@ -32,15 +32,15 @@ and the known answer, and an account of why that distance is what it is.**
 
 ## Status
 
-**M1 complete — the panel is fixed: 31 wikis, 10 treatment cohorts.** No outcome
-data has been downloaded.
+**M2 complete — the outcome panel is built: 2,046 wiki-months, 2.9M accounts.**
+It carries no treatment column; M3 joins it.
 
 | Milestone | Question | State |
 |---|---|---|
 | **M0** | Can treatment be established, and is its timing defensible? | ✅ Complete |
 | **M1** | Which wikis are in, by rules fixed before outcomes? | ✅ Complete |
-| M2 | Can the trial's four outcomes be rebuilt from public dumps? | Next |
-| M3 | What is the effect? | |
+| **M2** | Can the trial's four outcomes be rebuilt from public dumps? | ✅ Complete |
+| M3 | What is the effect? | Next |
 | M4 | Does it survive attack? | |
 | M5 | How close is it to the trial, and why? | |
 
@@ -86,7 +86,7 @@ All free, no authentication, no account.
 |---|---|
 | [`operations/mediawiki-config`](https://github.com/wikimedia/operations-mediawiki-config) git history | When each wiki's feature flag was switched |
 | [Phabricator T304110](https://phabricator.wikimedia.org/T304110) + round subtasks | Intended wiki lists, dates, documented exceptions |
-| [`mediawiki_history` dumps](https://dumps.wikimedia.org/other/mediawiki_history/) | Per-revision history — *not yet downloaded* |
+| [`mediawiki_history` dumps](https://dumps.wikimedia.org/other/mediawiki_history/) | Per-revision history — ~25 GB, streamed not stored |
 | [Wikimedia Analytics API](https://wikimedia.org/api/rest_v1/) | New registered accounts per wiki per month |
 | [Trial analysis](https://www.mediawiki.org/wiki/Growth/Personalized_first_day/Structured_tasks/Add_a_link/Experiment_analysis,_December_2021) | The benchmark: 10 wikis, 130,179 accounts |
 
