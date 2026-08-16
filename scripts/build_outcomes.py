@@ -21,6 +21,7 @@ import csv
 import json
 import re
 import sys
+import time
 import urllib.error
 import urllib.request
 from collections import defaultdict
@@ -94,30 +95,74 @@ def head_ok(url: str) -> bool:
         return False
 
 
-def stream_rows(url: str):
-    """Decompressed lines, without the archive ever reaching disk."""
-    request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+def stream_rows(url: str, *, attempts: int = 8):
+    """Decompressed lines, without the archive ever reaching disk.
+
+    Resumes rather than restarts. A multi-hour run over a saturated line will
+    have connections dropped under it — this pass died on
+
+        ConnectionResetError: [WinError 10054] An existing connection was
+        forcibly closed by the remote host
+
+    partway through a wiki. Retrying the file from the beginning would throw
+    away up to a gigabyte already transferred, on the exact connection that has
+    just proved unreliable.
+
+    So the count of COMPRESSED bytes consumed is tracked, and a retry re-requests
+    from that offset with a Range header and keeps feeding the SAME
+    BZ2Decompressor. The decompressor's internal state carries across the break,
+    so the byte stream continues as though nothing happened and no row is
+    duplicated or lost. dumps.wikimedia.org honours Range.
+    """
     decompressor = bz2.BZ2Decompressor()
     remainder = b""
-    with urllib.request.urlopen(request, timeout=300) as response:
-        while True:
-            chunk = response.read(1 << 20)
-            if not chunk:
-                break
-            try:
-                block = decompressor.decompress(chunk)
-            except EOFError:
-                break
-            if not block:
-                continue
-            block = remainder + block
-            lines = block.split(b"\n")
-            remainder = lines.pop()
-            for line in lines:
-                if line:
-                    yield line
-    if remainder:
-        yield remainder
+    offset = 0
+    delay = 2.0
+
+    for attempt in range(attempts):
+        headers = {"User-Agent": USER_AGENT}
+        if offset:
+            headers["Range"] = f"bytes={offset}-"
+        try:
+            request = urllib.request.Request(url, headers=headers)
+            with urllib.request.urlopen(request, timeout=300) as response:
+                if offset and response.status != 206:
+                    # Range was ignored; the body starts from zero again and
+                    # feeding it to a mid-stream decompressor would corrupt
+                    # everything silently. Start clean instead.
+                    decompressor = bz2.BZ2Decompressor()
+                    remainder = b""
+                    offset = 0
+                while True:
+                    chunk = response.read(1 << 20)
+                    if not chunk:
+                        break
+                    offset += len(chunk)
+                    try:
+                        block = decompressor.decompress(chunk)
+                    except EOFError:
+                        break
+                    if not block:
+                        continue
+                    block = remainder + block
+                    lines = block.split(b"\n")
+                    remainder = lines.pop()
+                    for line in lines:
+                        if line:
+                            yield line
+            if remainder:
+                yield remainder
+            return
+        except (urllib.error.URLError, ConnectionError, TimeoutError, OSError) as exc:
+            if attempt == attempts - 1:
+                raise
+            print(
+                f"      network error at byte {offset:,} ({type(exc).__name__}); "
+                f"resuming in {delay:.0f}s [{attempt + 1}/{attempts - 1}]",
+                flush=True,
+            )
+            time.sleep(delay)
+            delay = min(delay * 2, 60.0)
 
 
 def collect(wiki: str, idx: dict[str, int], verbose: bool = True):
