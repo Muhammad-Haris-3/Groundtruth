@@ -7,3 +7,10 @@ data/mediawiki_history/
 
 # Per-wiki extraction checkpoints. Regenerable, and large.
 data/raw/outcome_parts/
+
+# Next.js app
+web/node_modules/
+web/.next/
+web/out/
+web/next-env.d.ts
+web/tsconfig.tsbuildinfo
