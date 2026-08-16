@@ -41,6 +41,12 @@ YEARS = range(2021, 2027)
 ACTIVATION_WINDOW = timedelta(hours=24)
 RETENTION_WINDOW = timedelta(days=15)
 
+# R-3, the placebo outcome. Add a Link is offered to newcomers, so it should not
+# move the editing of accounts that have been active over a year. If it appears
+# to, the design is picking up whatever else happened to those wikis at the same
+# time, and the newcomer estimate cannot be separated from it.
+ESTABLISHED_AGE = timedelta(days=365)
+
 # Verified against real rows, not assumed: mnwiki yields exactly this many
 # columns and each probed index holds what the schema claims. A TSV with no
 # header is read entirely on trust in column order, so the trust is established.
@@ -123,6 +129,7 @@ def collect(wiki: str, idx: dict[str, int], verbose: bool = True):
     """
     registered: dict[str, str] = {}           # user key -> registration month
     edits: dict[str, list[tuple[float, bool]]] = defaultdict(list)  # key -> (hours since registration, reverted)
+    established: dict[str, int] = defaultdict(int)  # month -> ns0 edits by accounts > 1 year old
 
     i_entity = idx["event_entity"]
     i_type = idx["event_type"]
@@ -202,6 +209,13 @@ def collect(wiki: str, idx: dict[str, int], verbose: bool = True):
             if at is None:
                 continue
             age = at - created_at
+            if age > ESTABLISHED_AGE:
+                # R-3 only needs a monthly count, so no per-account state is
+                # kept for these — which is what makes the second pass cheap.
+                month_of_edit = row[i_ts][:7]
+                if PANEL_START <= month_of_edit <= PANEL_END:
+                    established[month_of_edit] += 1
+                continue
             if age < timedelta(0) or age > RETENTION_WINDOW:
                 continue
             key = row[i_ev_id] or row[i_ev_text]
@@ -212,7 +226,7 @@ def collect(wiki: str, idx: dict[str, int], verbose: bool = True):
         if verbose:
             print(f"      {seen:,} rows", flush=True)
 
-    return registered, edits
+    return registered, edits, established
 
 
 def outcomes(registered: dict[str, str], edits: dict[str, list[tuple[float, bool]]]):
@@ -250,10 +264,12 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--wiki", action="append", help="limit to these wikis")
     parser.add_argument("--out", default="outcomes.csv")
+    parser.add_argument("--panel", help="panel CSV in data/ (default wiki_panel.csv)")
     args = parser.parse_args()
 
     idx = load_schema()
-    panel = [r["wiki"] for r in csv.DictReader((DATA / "wiki_panel.csv").open(encoding="utf-8"))]
+    panel_file = DATA / (args.panel or "wiki_panel.csv")
+    panel = [r["wiki"] for r in csv.DictReader(panel_file.open(encoding="utf-8"))]
     wikis = args.wiki or panel
     unknown = [w for w in wikis if w not in panel]
     if unknown:
@@ -262,7 +278,7 @@ def main() -> int:
     rows: list[dict[str, str]] = []
     for position, wiki in enumerate(wikis, 1):
         print(f"[{position}/{len(wikis)}] {wiki}", flush=True)
-        registered, edits = collect(wiki, idx)
+        registered, edits, established = collect(wiki, idx)
         for month, bucket in sorted(outcomes(registered, edits).items()):
             accounts = bucket["accounts"]
             all_edits = bucket["edits_all"]
@@ -281,6 +297,7 @@ def main() -> int:
                     "o2_retention": f"{bucket['retained'] / accounts:.6f}" if accounts else "",
                     "o3_edits_per_account": f"{bucket['constructive_edits'] / accounts:.6f}" if accounts else "",
                     "o4_revert_rate": f"{bucket['edits_reverted'] / all_edits:.6f}" if all_edits else "",
+                    "r3_established_edits": str(established.get(month, 0)),
                 }
             )
         print(f"    {len(registered):,} accounts, {sum(len(v) for v in edits.values()):,} newcomer edits", flush=True)
@@ -289,6 +306,7 @@ def main() -> int:
         "wiki", "month", "accounts", "activated", "retained",
         "constructive_edits", "edits_all", "edits_reverted",
         "o1_activation", "o2_retention", "o3_edits_per_account", "o4_revert_rate",
+        "r3_established_edits",
     ]
     out = DATA / args.out
     with out.open("w", newline="", encoding="utf-8") as fh:

@@ -27,7 +27,7 @@ PANEL_START = "2021-01"
 PANEL_END = "2026-06"  # last complete month in the 2026-07 dump snapshot
 MIN_PRE_MONTHS = 12
 MIN_POST_MONTHS = 6
-VOLUME_THRESHOLD = 200
+VOLUME_THRESHOLD = 200  # R-5 overrides via --threshold
 
 # §4 E-1. The trial randomised within these ten, so their pre-period is already
 # partly treated — and they are the benchmark this design predicts.
@@ -53,6 +53,16 @@ def treatment_month(iso_date: str) -> str:
 
 
 def main() -> int:
+    global VOLUME_THRESHOLD
+    import argparse
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--threshold", type=int, default=VOLUME_THRESHOLD,
+                    help="I-1 volume threshold; 200 is pre-registered, R-5 re-runs at 100 and 400")
+    ap.add_argument("--panel-out", default="wiki_panel.csv")
+    ap.add_argument("--exclusions-out", default="wiki_exclusions.csv")
+    args = ap.parse_args()
+    VOLUME_THRESHOLD = args.threshold
+
     treated = list(csv.DictReader((DATA / "treatment_dates.csv").open(encoding="utf-8")))
 
     volume: dict[str, dict[str, int]] = {}
@@ -156,7 +166,7 @@ def main() -> int:
         )
 
     included.sort(key=lambda r: (r["treatment_month"], r["wiki"]))
-    with (DATA / "wiki_panel.csv").open("w", newline="", encoding="utf-8") as fh:
+    with (DATA / args.panel_out).open("w", newline="", encoding="utf-8") as fh:
         writer = csv.DictWriter(
             fh,
             fieldnames=[
@@ -172,7 +182,7 @@ def main() -> int:
         writer.writerows(included)
 
     excluded.sort(key=lambda r: (r["rule"], r["wiki"]))
-    with (DATA / "wiki_exclusions.csv").open("w", newline="", encoding="utf-8") as fh:
+    with (DATA / args.exclusions_out).open("w", newline="", encoding="utf-8") as fh:
         writer = csv.DictWriter(fh, fieldnames=["wiki", "rule", "detail"])
         writer.writeheader()
         writer.writerows(excluded)
@@ -182,7 +192,7 @@ def main() -> int:
         cohorts[row["treatment_month"]] = cohorts.get(row["treatment_month"], 0) + 1
 
     print(f"candidates         {len(treated)}")
-    print(f"INCLUDED           {len(included)}   -> data/wiki_panel.csv")
+    print(f"INCLUDED           {len(included)}   -> data/{args.panel_out}")
     print(f"excluded           {len(excluded)}   -> data/wiki_exclusions.csv\n")
 
     by_rule: dict[str, int] = {}
