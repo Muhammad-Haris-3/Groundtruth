@@ -7,8 +7,12 @@ Wikimedia switched a newcomer feature on for Wikipedia language editions at
 different times between 2021 and 2025. Separately, they ran a randomised
 controlled trial of the same feature on ten wikis and published the answer.
 
-Groundtruth estimates the effect from the switch-on dates alone — then reveals
-the trial's result and reports how close the estimate came, and why it differs.
+Groundtruth estimated the effect from the switch-on dates alone, then revealed
+the trial's result.
+
+**The careful analysis came out at +7% and could not be distinguished from zero.
+The trial found +17%. The sloppy analysis came out at +19% — almost exactly
+matching the trial, for reasons that had nothing to do with being right.**
 
 ---
 
@@ -32,10 +36,10 @@ and the known answer, and an account of why that distance is what it is.**
 
 ## Status
 
-**M4 complete — the estimate survived the kill criterion but not much else.**
-On wikis whose timing was set by the alphabet the effect is small and not
-reliably distinguishable from zero; the larger full-panel figure is driven by
-wikis whose rollout timing was chosen rather than assigned.
+**Complete.** The careful estimate missed the trial by 9.6 points. The
+contaminated one missed by 2.4. That inversion is the finding.
+
+Read the [decision memo](DECISION_MEMO.md) — two pages, no statistics required.
 
 | Milestone | Question | State |
 |---|---|---|
@@ -44,7 +48,7 @@ wikis whose rollout timing was chosen rather than assigned.
 | **M2** | Can the trial's four outcomes be rebuilt from public dumps? | ✅ Complete |
 | **M3** | What is the effect? | ✅ Complete |
 | **M4** | Does it survive attack? | ✅ Complete |
-| M5 | How close is it to the trial, and why? | Next |
+| **M5** | How close is it to the trial, and why? | ✅ Complete |
 
 ---
 

@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Groundtruth — marking an estimate against a known answer</title>
+<meta name="description" content="An effect estimated from observational data, then checked against the randomised experiment that already measured it." />
+<style>
+  :root {
+    --bg: #ffffff; --fg: #16181d; --muted: #5c6370; --line: #e3e6ea;
+    --accent: #1a56db; --bad: #b4232c; --ok: #17694a; --card: #f7f8fa;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0e1013; --fg: #e6e8ec; --muted: #949aa6; --line: #262a31;
+      --accent: #7aa2f7; --bad: #f07178; --ok: #6bcf9f; --card: #16191e;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--fg);
+    font: 17px/1.65 ui-serif, Georgia, "Times New Roman", serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  main { max-width: 46rem; margin: 0 auto; padding: 4rem 1.25rem 6rem; }
+  h1 { font-size: clamp(2rem, 5vw, 2.9rem); line-height: 1.12; margin: 0 0 .6rem; letter-spacing: -.02em; }
+  h2 { font-size: 1.35rem; margin: 3.2rem 0 .9rem; letter-spacing: -.01em; }
+  h3 { font-size: 1.05rem; margin: 2rem 0 .5rem; }
+  p { margin: 0 0 1.1rem; }
+  .lede { font-size: 1.2rem; color: var(--muted); margin-bottom: 2.2rem; }
+  .sans { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .rule { height: 1px; background: var(--line); border: 0; margin: 2.6rem 0; }
+  .headline {
+    background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--accent);
+    border-radius: 6px; padding: 1.4rem 1.5rem; margin: 2rem 0;
+  }
+  .headline strong { font-size: 1.1rem; }
+  table { width: 100%; border-collapse: collapse; margin: 1.4rem 0; font-family: ui-sans-serif, system-ui, sans-serif; font-size: .93rem; }
+  th, td { text-align: left; padding: .62rem .5rem; border-bottom: 1px solid var(--line); }
+  th { font-weight: 600; color: var(--muted); font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  tr.emph td { font-weight: 700; }
+  .tag { font-size: .78rem; padding: .12rem .45rem; border-radius: 3px; font-family: ui-sans-serif, system-ui, sans-serif; }
+  .tag.bad { color: var(--bad); border: 1px solid var(--bad); }
+  .tag.ok { color: var(--ok); border: 1px solid var(--ok); }
+  .scroll { overflow-x: auto; }
+  .note { color: var(--muted); font-size: .92rem; }
+  a { color: var(--accent); }
+  footer { margin-top: 4rem; padding-top: 1.4rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .87em; background: var(--card); padding: .08em .32em; border-radius: 3px; }
+</style>
+</head>
+<body>
+<main>
+
+  <h1>The wrong analysis matched the experiment. The right one didn&rsquo;t.</h1>
+  <p class="lede">An effect estimated from observational data, then marked against the randomised
+  experiment that already measured it.</p>
+
+  <p>Wikipedia built a tool helping brand-new editors add their first link, and switched it on for
+  different language editions at different times between 2021 and 2025. Separately, they ran a
+  randomised experiment on it and <strong>published the answer</strong>.</p>
+
+  <p>That makes an unusual thing possible. Normally an observational estimate cannot be scored,
+  because nobody knows the truth. Here it can.</p>
+
+  <div class="headline">
+    <p style="margin:0"><strong>The careful estimate: about +7% on whether a newcomer makes a first
+    edit &mdash; and not reliably different from zero. The experiment found +17%.</strong></p>
+    <p class="note" style="margin:.7rem 0 0">The <em>sloppy</em> estimate came out at +19%, almost
+    exactly matching the experiment. It was wrong for reasons that had nothing to do with being right.</p>
+  </div>
+
+  <hr class="rule" />
+
+  <h2>The results side by side</h2>
+
+  <div class="scroll">
+  <table>
+    <thead>
+      <tr><th>Analysis</th><th class="num">Effect</th><th class="num">Relative</th><th>Verdict</th></tr>
+    </thead>
+    <tbody>
+      <tr class="emph">
+        <td>Randomised experiment <span class="note">(10 wikis)</span></td>
+        <td class="num">+3.50 pp</td><td class="num">+16.9%</td>
+        <td><span class="tag ok">the truth</span></td>
+      </tr>
+      <tr>
+        <td>Obvious analysis <span class="note">(all 31 wikis)</span></td>
+        <td class="num">+4.38 pp</td><td class="num">+19.3%</td>
+        <td><span class="tag bad">contaminated</span></td>
+      </tr>
+      <tr>
+        <td>Standard method <span class="note">(two-way fixed effects)</span></td>
+        <td class="num">+2.29 pp</td><td class="num">+10.1%</td>
+        <td><span class="tag bad">43% forbidden comparisons</span></td>
+      </tr>
+      <tr class="emph">
+        <td>Careful analysis <span class="note">(20 wikis)</span></td>
+        <td class="num">+1.55 pp</td><td class="num">+7.3%</td>
+        <td><span class="tag">includes zero</span></td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+
+  <p class="note">Relative effects use the pre-treatment activation rate on treated wikis, because a
+  panel-wide average would already contain whatever the treatment did. The comparison is descriptive:
+  these are different estimands on different wikis over a different period, so no test is applied to
+  the difference.</p>
+
+  <hr class="rule" />
+
+  <h2>Why the careful number is the one to trust</h2>
+
+  <p>Wikipedia rolled the feature out <strong>in alphabetical order by language code</strong> &mdash;
+  Finnish and Fijian together, then Croatian and Haitian, and so on. A language&rsquo;s position in
+  the alphabet has nothing to do with how its newcomers behave, which is what lets a cause be
+  separated from a coincidence.</p>
+
+  <p>But <strong>eleven of the thirty-one wikis were not treated in alphabetical order.</strong> Nine
+  were an early group picked deliberately by the team; two large ones were held back. Measured on
+  their own, those eleven show a <em>large, confident</em> effect. The twenty alphabetical ones show
+  a small, uncertain one.</p>
+
+  <div class="scroll">
+  <table>
+    <thead><tr><th>Sample</th><th class="num">Effect</th><th class="num">95% interval</th></tr></thead>
+    <tbody>
+      <tr><td>Eleven wikis whose timing was <em>chosen</em></td><td class="num">+3.90 pp</td><td class="num">+1.87 to +5.86</td></tr>
+      <tr><td>Twenty wikis timed by the alphabet</td><td class="num">+1.55 pp</td><td class="num">&minus;1.20 to +3.87</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <p>That is backwards. Fewer wikis should give a <em>less</em> certain answer, not a bigger one. The
+  effect is living in the wikis somebody chose the timing for &mdash; which is precisely the
+  contamination the alphabetical ordering was meant to rule out.</p>
+
+  <hr class="rule" />
+
+  <h2>Eight checks, written down before any data</h2>
+
+  <div class="scroll">
+  <table>
+    <thead><tr><th>Check</th><th>Result</th></tr></thead>
+    <tbody>
+      <tr><td>Were the groups on parallel paths beforehand? <span class="note">(kill criterion)</span></td><td><span class="tag ok">passed</span> <span class="note">p = 0.14</span></td></tr>
+      <tr><td>Fake the treatment dates &mdash; does it still find an effect?</td><td><span class="tag bad">failed</span> <span class="note">on the careful sample</span></td></tr>
+      <tr><td>Test people the feature is never offered to</td><td><span class="tag ok">passed</span> <span class="note">no effect, as it should be</span></td></tr>
+      <tr><td>Drop each rollout wave in turn</td><td><span class="tag bad">fragile</span> <span class="note">+1.6 to +5.1 pp</span></td></tr>
+      <tr><td>Change the wiki-size cutoff</td><td><span class="tag bad">significance moves</span></td></tr>
+      <tr><td>Was rollout timing related to prior trends?</td><td><span class="tag bad">failed</span> <span class="note">p = 0.007</span></td></tr>
+      <tr><td>Did wikis change <em>before</em> the switch?</td><td><span class="tag ok">passed</span></td></tr>
+      <tr><td>Restrict to alphabetically-timed wikis</td><td><span class="tag bad">effect disappears</span></td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <p>The first check could have ended the project outright &mdash; it was written as a kill criterion,
+  meaning that if it failed, no causal estimate would be published at all. It passed. Two others
+  didn&rsquo;t, and they are reported here with the same prominence a clean result would have got.</p>
+
+  <hr class="rule" />
+
+  <h2>What this does and does not show</h2>
+
+  <h3>It does not show the feature fails</h3>
+  <p>The experiment is better evidence than this, and it found a real improvement. This design measures
+  something different &mdash; <em>every</em> newcomer on a wiki that switched the feature on, most of
+  whom never encountered it &mdash; so a smaller number was expected from the start, and was written
+  down as the expected result before any data was collected.</p>
+
+  <h3>It does not show the method was validated</h3>
+  <p>The method matched the experiment only when it was done badly. An analyst who ran the obvious
+  version would have got +19% against +17%, declared success, and been wrong &mdash; with nothing in
+  the output to say so.</p>
+
+  <h3>Two different reasons the honest number is smaller</h3>
+  <p><strong>Dilution</strong> was predicted in advance: measuring everyone, not just those shown the
+  feature. <strong>Contamination</strong> was found afterwards: eleven wikis whose timing was chosen.
+  The first explains why an honest estimate sits below the experiment. The second explains why the
+  dishonest one does not. Collapsing them would make the contaminated number look reasonable.</p>
+
+  <hr class="rule" />
+
+  <h2>How it was kept honest</h2>
+  <p>The design &mdash; outcome definitions, estimator, wiki-inclusion threshold and all eight checks
+  &mdash; was committed to version control <strong>before any outcome data was downloaded</strong>.
+  The first commit in the repository contains that document and nothing else, which anyone can verify
+  from the git history.</p>
+  <p>It also recorded, in advance, that <em>&ldquo;if the estimate matches the experiment closely,
+  that is surprising and is to be treated with suspicion rather than relief.&rdquo;</em> That sentence
+  turned out to be the most useful one in the project.</p>
+
+  <footer class="sans">
+    <p><strong>Groundtruth</strong> &mdash; Muhammad Haris Khokhar &middot;
+    <a href="https://github.com/Muhammad-Haris-3">github.com/Muhammad-Haris-3</a></p>
+    <p>2,903,070 newcomer accounts across 31 Wikipedias, 2021&ndash;2026. Data from Wikimedia&rsquo;s
+    public dumps and the published trial analysis. No authentication, no paid infrastructure, and
+    nothing running &mdash; this page is static, because the events already happened.</p>
+  </footer>
+
+</main>
+</body>
+</html>

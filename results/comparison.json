@@ -1,0 +1,32 @@
+{
+ "trial": {
+  "effect_pp": 3.5000000000000004,
+  "relative_pct": 16.908212560386477,
+  "control": 0.207
+ },
+ "estimates": [
+  {
+   "sample": "Full panel (31 wikis)",
+   "att_pp": 4.375292644658929,
+   "ci_lo_pp": 0.9527757176413499,
+   "ci_hi_pp": 5.782334101372669,
+   "base_rate": 0.226915373655914,
+   "relative_pct": 19.281605182438895,
+   "rel_lo_pct": 4.198815189516879,
+   "rel_hi_pct": 25.482337349873806,
+   "excludes_zero": true
+  },
+  {
+   "sample": "Alphabetically-timed only (20 wikis)",
+   "att_pp": 1.5456741471185427,
+   "ci_lo_pp": -1.2015517268270008,
+   "ci_hi_pp": 3.8703223356070056,
+   "base_rate": 0.21190784583333333,
+   "relative_pct": 7.294086450834972,
+   "rel_lo_pct": -5.670161584163466,
+   "rel_hi_pct": 18.26417667730451,
+   "excludes_zero": false
+  }
+ ],
+ "note": "Descriptive comparison only. Different estimands, different wikis, different period. No test is applied to the difference (PREREGISTRATION.md \u00a79)."
+}

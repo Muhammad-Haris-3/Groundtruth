@@ -315,7 +315,7 @@ This SRS may not change any of them.
 | **M2** | Outcomes | Can the trial's four outcomes be rebuilt from dumps? | ✅ Complete |
 | **M3** | Estimation | What is the effect? | ✅ Complete |
 | **M4** | Falsification | Does it survive attack? | ✅ Complete |
-| **M5** | Comparison | How close is it, and why? | Memo and static site |
+| **M5** | Comparison | How close is it, and why? | ✅ Complete |
 
 M4 can end the project. If R-1 fails, M5 publishes the failure instead of a
 result.
