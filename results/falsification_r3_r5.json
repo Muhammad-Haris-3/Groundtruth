@@ -1,0 +1,98 @@
+{
+ "draws": 1000,
+ "seed": 20260816,
+ "R3_placebo_outcome": {
+  "full": {
+   "count": {
+    "att": 7791.826177865949,
+    "ci_lo": -2306.407618176768,
+    "ci_hi": 10978.262577114805,
+    "excludes_zero": false,
+    "wikis": 31,
+    "cohorts": 10
+   },
+   "log1p": {
+    "att": -0.015399725790043312,
+    "ci_lo": -0.23434346441822662,
+    "ci_hi": 0.07706696662689119,
+    "excludes_zero": false,
+    "wikis": 31,
+    "cohorts": 10
+   }
+  },
+  "alphabetical_R8": {
+   "count": {
+    "att": -435.601612732005,
+    "ci_lo": -3727.7159146701733,
+    "ci_hi": 2974.1291872350675,
+    "excludes_zero": false,
+    "wikis": 20,
+    "cohorts": 8
+   },
+   "log1p": {
+    "att": -0.08100420140418586,
+    "ci_lo": -0.23634014580435664,
+    "ci_hi": 0.04865480150615343,
+    "excludes_zero": false,
+    "wikis": 20,
+    "cohorts": 8
+   }
+  }
+ },
+ "R5_threshold": {
+  "100": {
+   "full": {
+    "att": 0.03588063489893723,
+    "ci_lo": 0.011817191337321722,
+    "ci_hi": 0.0600380156728865,
+    "excludes_zero": true,
+    "wikis": 44,
+    "cohorts": 10
+   },
+   "alphabetical_R8": {
+    "att": 0.02071432949092607,
+    "ci_lo": 2.369028130785355e-05,
+    "ci_hi": 0.04388900483620301,
+    "excludes_zero": true,
+    "wikis": 33,
+    "cohorts": 9
+   }
+  },
+  "200": {
+   "full": {
+    "att": 0.04375292644658929,
+    "ci_lo": 0.0095277571764135,
+    "ci_hi": 0.05782334101372669,
+    "excludes_zero": true,
+    "wikis": 31,
+    "cohorts": 10
+   },
+   "alphabetical_R8": {
+    "att": 0.015456741471185427,
+    "ci_lo": -0.012015517268270009,
+    "ci_hi": 0.03870322335607006,
+    "excludes_zero": false,
+    "wikis": 20,
+    "cohorts": 8
+   }
+  },
+  "400": {
+   "full": {
+    "att": 0.033670755340117355,
+    "ci_lo": -0.008235538922995047,
+    "ci_hi": 0.049104705264488624,
+    "excludes_zero": false,
+    "wikis": 19,
+    "cohorts": 8
+   },
+   "alphabetical_R8": {
+    "att": 0.00238557353670635,
+    "ci_lo": -0.02497290904334967,
+    "ci_hi": 0.023346710672481112,
+    "excludes_zero": false,
+    "wikis": 9,
+    "cohorts": 6
+   }
+  }
+ }
+}

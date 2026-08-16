@@ -32,9 +32,10 @@ and the known answer, and an account of why that distance is what it is.**
 
 ## Status
 
-**M3 complete — the estimate is committed.** On the wikis where identification
-is defensible, the effect on activation is not distinguishable from zero. M4
-decides whether it may be called causal at all.
+**M4 complete — the estimate survived the kill criterion but not much else.**
+On wikis whose timing was set by the alphabet the effect is small and not
+reliably distinguishable from zero; the larger full-panel figure is driven by
+wikis whose rollout timing was chosen rather than assigned.
 
 | Milestone | Question | State |
 |---|---|---|
@@ -42,8 +43,8 @@ decides whether it may be called causal at all.
 | **M1** | Which wikis are in, by rules fixed before outcomes? | ✅ Complete |
 | **M2** | Can the trial's four outcomes be rebuilt from public dumps? | ✅ Complete |
 | **M3** | What is the effect? | ✅ Complete |
-| M4 | Does it survive attack? | Next |
-| M5 | How close is it to the trial, and why? | |
+| **M4** | Does it survive attack? | ✅ Complete |
+| M5 | How close is it to the trial, and why? | Next |
 
 ---
 

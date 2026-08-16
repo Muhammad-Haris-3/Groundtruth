@@ -39,9 +39,16 @@ def month_index(series: pd.Series) -> pd.Series:
     return (year - 2021) * 12 + (month - 1)
 
 
-def build_frame() -> pd.DataFrame:
-    outcomes = pd.read_csv(DATA / "outcomes.csv", dtype={"month": str})
-    panel = pd.read_csv(DATA / "wiki_panel.csv", dtype={"treatment_month": str})
+def build_frame(outcomes_file: str = "outcomes.csv", panel_file: str = "wiki_panel.csv") -> pd.DataFrame:
+    """The estimation frame. Defaults are the committed M2 panel and M1 wiki list.
+
+    Parameterised for R-5, which re-runs the whole selection at other I-1
+    thresholds, and for R-3, whose placebo outcome only exists in the second
+    extraction pass.
+    """
+    outcomes = pd.read_csv(DATA / outcomes_file, dtype={"month": str})
+    panel = pd.read_csv(DATA / panel_file, dtype={"treatment_month": str})
+    outcomes = outcomes[outcomes["wiki"].isin(set(panel["wiki"]))]
 
     frame = outcomes.merge(
         panel[["wiki", "treatment_month"]], on="wiki", how="inner", validate="many_to_one"
