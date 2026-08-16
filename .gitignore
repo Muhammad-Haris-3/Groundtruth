@@ -4,3 +4,6 @@ __pycache__/
 
 # Outcome data. Large, re-downloadable, and must never be what a reader trusts.
 data/mediawiki_history/
+
+# Per-wiki extraction checkpoints. Regenerable, and large.
+data/raw/outcome_parts/

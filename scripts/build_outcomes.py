@@ -275,10 +275,38 @@ def main() -> int:
     if unknown:
         raise SystemExit(f"not in the committed panel: {unknown}")
 
-    rows: list[dict[str, str]] = []
+    # Checkpoint per wiki.
+    #
+    # This pass reads ~30 GB over a saturated line and takes hours. Holding
+    # every result in memory until the last wiki finishes means a failure at
+    # wiki 40 discards all forty — which is not a theoretical risk over that
+    # long a run, and is the kind of loss that is obvious only after it happens.
+    #
+    # Each wiki's rows are written as they are computed, and a wiki with a part
+    # file already on disk is skipped. A crash therefore costs the wiki in
+    # flight and nothing else, and re-running is a resume.
+    parts = DATA / "raw" / "outcome_parts" / (args.panel or "wiki_panel.csv").replace(".csv", "")
+    parts.mkdir(parents=True, exist_ok=True)
+
+    fields = [
+        "wiki", "month", "accounts", "activated", "retained",
+        "constructive_edits", "edits_all", "edits_reverted",
+        "o1_activation", "o2_retention", "o3_edits_per_account", "o4_revert_rate",
+        "r3_established_edits",
+    ]
+
+    done = {p.stem for p in parts.glob("*.csv")}
+    if done:
+        print(f"resuming: {len(done)} wikis already checkpointed, {len(set(wikis) - done)} to go\n")
+
     for position, wiki in enumerate(wikis, 1):
+        part = parts / f"{wiki}.csv"
+        if part.exists():
+            print(f"[{position}/{len(wikis)}] {wiki} — checkpointed, skipping", flush=True)
+            continue
         print(f"[{position}/{len(wikis)}] {wiki}", flush=True)
         registered, edits, established = collect(wiki, idx)
+        rows: list[dict[str, str]] = []
         for month, bucket in sorted(outcomes(registered, edits).items()):
             accounts = bucket["accounts"]
             all_edits = bucket["edits_all"]
@@ -300,20 +328,41 @@ def main() -> int:
                     "r3_established_edits": str(established.get(month, 0)),
                 }
             )
-        print(f"    {len(registered):,} accounts, {sum(len(v) for v in edits.values()):,} newcomer edits", flush=True)
+        # Written via a temporary file and renamed, so a process killed
+        # mid-write leaves no half a wiki behind that the next run would trust
+        # and skip.
+        staging = part.with_suffix(".partial")
+        with staging.open("w", newline="", encoding="utf-8") as fh:
+            writer = csv.DictWriter(fh, fieldnames=fields)
+            writer.writeheader()
+            writer.writerows(rows)
+        staging.replace(part)
 
-    fields = [
-        "wiki", "month", "accounts", "activated", "retained",
-        "constructive_edits", "edits_all", "edits_reverted",
-        "o1_activation", "o2_retention", "o3_edits_per_account", "o4_revert_rate",
-        "r3_established_edits",
-    ]
+        print(
+            f"    {len(registered):,} accounts, "
+            f"{sum(len(v) for v in edits.values()):,} newcomer edits, "
+            f"{len(rows)} months checkpointed",
+            flush=True,
+        )
+
+    merged: list[dict[str, str]] = []
+    missing = []
+    for wiki in wikis:
+        part = parts / f"{wiki}.csv"
+        if not part.exists():
+            missing.append(wiki)
+            continue
+        merged.extend(csv.DictReader(part.open(encoding="utf-8")))
+
     out = DATA / args.out
     with out.open("w", newline="", encoding="utf-8") as fh:
         writer = csv.DictWriter(fh, fieldnames=fields)
         writer.writeheader()
-        writer.writerows(rows)
-    print(f"\n{len(rows)} wiki-months -> data/{args.out}")
+        writer.writerows(merged)
+    print(f"\n{len(merged)} wiki-months -> data/{args.out}")
+    if missing:
+        print(f"INCOMPLETE — {len(missing)} wikis have no checkpoint: {', '.join(missing[:8])}")
+        return 1
     return 0
 
 
