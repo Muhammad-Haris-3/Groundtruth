@@ -1,3 +1,4 @@
+import { RolloutStrip } from "../components/Charts";
 import { NON_ALPHABETICAL, cohortsOf, exclusions, outcomes, panel } from "../../lib/results";
 
 export const metadata = { title: "Data — Groundtruth" };
@@ -23,41 +24,68 @@ export default function Data() {
 
   return (
     <>
+      <span className="kicker">The data</span>
       <h1>What was counted, and what was left out</h1>
-      <p className="tagline">
+      <p className="lede">
         Every wiki that had the feature is either in the study or excluded by a named rule, and the
         rules were fixed before any outcome was downloaded.
       </p>
 
-      <div className="grid">
-        <div className="card">
-          <div className="value">{accounts.toLocaleString()}</div>
-          <div className="label">newcomer accounts</div>
+      <div className="cells">
+        <div>
+          <div className="stat-value">{accounts.toLocaleString()}</div>
+          <div className="stat-label">newcomer accounts</div>
         </div>
-        <div className="card">
-          <div className="value">{edits.toLocaleString()}</div>
-          <div className="label">newcomer edits</div>
+        <div>
+          <div className="stat-value">{edits.toLocaleString()}</div>
+          <div className="stat-label">newcomer edits</div>
         </div>
-        <div className="card">
-          <div className="value">{panel.length}</div>
-          <div className="label">wikis in the study</div>
+        <div>
+          <div className="stat-value">{panel.length}</div>
+          <div className="stat-label">wikis in the study</div>
         </div>
-        <div className="card">
-          <div className="value">{cohorts.size}</div>
-          <div className="label">rollout waves</div>
+        <div>
+          <div className="stat-value">{cohorts.size}</div>
+          <div className="stat-label">rollout waves</div>
         </div>
-        <div className="card">
-          <div className="value">{outcomes.length.toLocaleString()}</div>
-          <div className="label">wiki-months</div>
+        <div>
+          <div className="stat-value">{outcomes.length.toLocaleString()}</div>
+          <div className="stat-label">wiki-months</div>
         </div>
       </div>
 
       <h2>The rollout waves</h2>
-      <p className="note">
-        Wikis marked <span className="bad">◆</span> were <strong>not</strong> timed by the alphabet —
-        nine were an early group chosen deliberately, and two large ones were held back. They are the
-        eleven that carry the full-panel effect.
+      <p>
+        Wikis whose timing was <strong>not</strong> set by the alphabet are marked apart — nine were
+        an early group chosen deliberately, and two large ones were held back. They are the eleven
+        that carry the full-panel effect, and they are not spread evenly through the rollout.
       </p>
+
+      <figure>
+        <div className="fig-head">
+          <span className="fig-title">Figure 1 · when each wiki was switched on</span>
+          <span className="fig-key">
+            <span>
+              <i style={{ color: "var(--truth)" }} />
+              timed by the alphabet
+            </span>
+            <span>
+              <i style={{ color: "var(--miss)" }} />
+              timing chosen
+            </span>
+          </span>
+        </div>
+        <RolloutStrip
+          label="Each wiki placed on the month its feature flag was switched on, with chosen-timing wikis marked"
+          cohorts={[...cohorts.entries()]}
+          flagged={(wiki) => NON_ALPHABETICAL.has(wiki)}
+        />
+        <figcaption>
+          One mark per wiki. The chosen-timing wikis cluster at the front of the rollout, which is
+          why dropping them changes the headline rather than trimming it.
+        </figcaption>
+      </figure>
+
       <div className="scroll">
         <table>
           <thead>
@@ -70,7 +98,7 @@ export default function Data() {
           <tbody>
             {[...cohorts.entries()].map(([month, wikis]) => (
               <tr key={month}>
-                <td>{month}</td>
+                <td className="mono">{month}</td>
                 <td className="num">{wikis.length}</td>
                 <td>
                   {wikis.map((w, i) => {
@@ -79,7 +107,11 @@ export default function Data() {
                       <span key={w}>
                         {i > 0 && " "}
                         <code>{w}</code>
-                        {flagged && <span className="bad">◆</span>}
+                        {flagged && (
+                          <span className="bad" title="timing chosen, not alphabetical">
+                            ◆
+                          </span>
+                        )}
                       </span>
                     );
                   })}
@@ -89,6 +121,10 @@ export default function Data() {
           </tbody>
         </table>
       </div>
+      <p className="note">
+        <span className="bad">◆</span> marks a wiki whose treatment month the alphabet did not
+        decide.
+      </p>
 
       <h2>Why 269 wikis were excluded</h2>
       <div className="scroll">
@@ -184,10 +220,12 @@ export default function Data() {
         <strong>0.016% in aggregate</strong> — 2,903,070 against 2,903,546 — with 64% of months
         matching to the account and the largest single gap 9%.
       </p>
-      <p className="note">
-        Re-running the whole extraction later reproduced all 2,046 committed rows identically. Had
-        that failed, every number here would have been in question.
-      </p>
+      <div className="callout truth">
+        <p>
+          Re-running the whole extraction later reproduced all 2,046 committed rows identically. Had
+          that failed, every number here would have been in question.
+        </p>
+      </div>
     </>
   );
 }

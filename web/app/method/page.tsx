@@ -9,8 +9,9 @@ export default function Method() {
 
   return (
     <>
+      <span className="kicker">The method</span>
       <h1>How an effect is read out of a rollout</h1>
-      <p className="tagline">
+      <p className="lede">
         No experiment, no control group that stayed untreated forever — and still an answer, if the
         timing can be defended.
       </p>
@@ -44,10 +45,12 @@ export default function Method() {
         the largest or most important units go first, which correlates with everything and destroys
         identification.
       </p>
-      <p className="note">
-        It is an assumption, not a fact. The <a href="/tests">eight checks</a> exist to attack it,
-        and two of them succeed.
-      </p>
+      <div className="callout">
+        <p>
+          It is an assumption, not a fact. The <a href="/tests">eight checks</a> exist to attack it,
+          and two of them succeed.
+        </p>
+      </div>
 
       <h2>Not-yet-treated, because there is no never-treated</h2>
       <p>
@@ -73,18 +76,18 @@ export default function Method() {
         the wrong sign, and enough of them can flip the headline.
       </p>
 
-      <div className="grid">
-        <div className="card">
-          <div className="value">{(bacon.forbidden_weight * 100).toFixed(0)}%</div>
-          <div className="label">weight on forbidden comparisons</div>
+      <div className="cells">
+        <div>
+          <div className="stat-value bad">{(bacon.forbidden_weight * 100).toFixed(0)}%</div>
+          <div className="stat-label">weight on forbidden comparisons</div>
         </div>
-        <div className="card">
-          <div className="value">+{(twfe.coef * 100).toFixed(2)}</div>
-          <div className="label">two-way fixed effects, pp</div>
+        <div>
+          <div className="stat-value">+{(twfe.coef * 100).toFixed(2)}</div>
+          <div className="stat-label">two-way fixed effects, pp</div>
         </div>
-        <div className="card">
-          <div className="value">+{(cs.att * 100).toFixed(2)}</div>
-          <div className="label">Callaway–Sant&rsquo;Anna, pp</div>
+        <div>
+          <div className="stat-value">+{(cs.att * 100).toFixed(2)}</div>
+          <div className="stat-label">Callaway–Sant&rsquo;Anna, pp</div>
         </div>
       </div>
 
@@ -108,8 +111,10 @@ export default function Method() {
             </tr>
           </thead>
           <tbody>
-            <tr>
-              <td>Activation <span className="dim">primary</span></td>
+            <tr className="emph">
+              <td>
+                Activation <span className="pill">primary</span>
+              </td>
               <td>Share of accounts making a first non-reverted article edit within 24 hours</td>
             </tr>
             <tr>
@@ -144,12 +149,14 @@ export default function Method() {
         cause is unified login, which creates an account automatically the first time an existing
         editor visits another language wiki.
       </p>
-      <p>
-        Those are registrations in the database and established editors in fact. A denominator
-        inflated by a factor that <em>grows over time</em>, in a design that reads changes over time,
-        would not have looked like an error. Restricting to self-created accounts reproduced
-        Wikimedia&rsquo;s figure to <strong>0.016%</strong> across 2,046 wiki-months.
-      </p>
+      <div className="callout truth">
+        <p>
+          Those are registrations in the database and established editors in fact. A denominator
+          inflated by a factor that <em>grows over time</em>, in a design that reads changes over
+          time, would not have looked like an error. Restricting to self-created accounts reproduced
+          Wikimedia&rsquo;s figure to <strong>0.016%</strong> across 2,046 wiki-months.
+        </p>
+      </div>
     </>
   );
 }

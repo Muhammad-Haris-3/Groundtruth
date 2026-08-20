@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-import { EffectBars, EventStudy } from "./components/Charts";
+import { EventStudy, GapGauge } from "./components/Charts";
 import { PRIMARY, comparison, estimates, falsification, pct } from "../lib/results";
 
 export default function Finding() {
@@ -12,10 +12,14 @@ export default function Finding() {
   const eleven = falsification.samples.excluded_eleven.att;
   const events = estimates.samples.alphabetical_R8.outcomes[PRIMARY].event_study;
 
+  const carefulGap = Math.abs(subset.relative_pct - trial.relative_pct);
+  const sloppyGap = Math.abs(full.relative_pct - trial.relative_pct);
+
   return (
     <>
+      <span className="kicker">The finding</span>
       <h1>The wrong analysis matched the experiment. The right one didn&rsquo;t.</h1>
-      <p className="tagline">
+      <p className="lede">
         An effect estimated from observational data, then marked against the randomised trial that
         already measured it.
       </p>
@@ -30,30 +34,90 @@ export default function Finding() {
         because nobody knows the truth. Here it can.
       </p>
 
-      <div className="headline">
-        <div className="big">
-          The careful estimate: <strong>{pct(subset.relative_pct)}</strong> on whether a newcomer
-          makes a first edit — and <strong>not distinguishable from zero</strong>. The trial found{" "}
-          <strong>{pct(trial.relative_pct)}</strong>.
+      <div className="verdict">
+        <div className="is-truth">
+          <div className="verdict-label">The trial · already known</div>
+          <div className="verdict-value">{pct(trial.relative_pct)}</div>
+          <p className="verdict-sub">
+            Ten wikis, randomised, run and published by Wikimedia before any of this existed. It is
+            the answer to mark against.
+          </p>
         </div>
-        <p className="note" style={{ margin: 0 }}>
-          The <em>sloppy</em> estimate came out at {pct(full.relative_pct)}, missing the trial by
-          only {Math.abs(full.relative_pct - trial.relative_pct).toFixed(1)} points. It was wrong for
-          reasons that had nothing to do with being right.
-        </p>
+        <div className="is-miss">
+          <div className="verdict-label">The careful estimate</div>
+          <div className="verdict-value">{pct(subset.relative_pct)}</div>
+          <p className="verdict-sub">
+            Twenty wikis whose rollout order the alphabet decided — and{" "}
+            <strong>not distinguishable from zero</strong>.
+          </p>
+        </div>
+        <div className="is-gap">
+          <div className="verdict-label">The reading</div>
+          <div className="verdict-value">{carefulGap.toFixed(1)} pts</div>
+          <p className="verdict-sub">
+            off the known answer. The <em>sloppy</em> estimate came within {sloppyGap.toFixed(1)} —
+            and was wrong for reasons that had nothing to do with being right.
+          </p>
+        </div>
       </div>
 
       <h2>Four answers to the same question</h2>
 
-      <EffectBars
-        label="Estimated relative effect on newcomer activation, by analysis"
-        rows={[
-          { name: "Randomised trial (10 wikis)", value: trial.relative_pct, tone: "truth" },
-          { name: "Obvious analysis (31 wikis)", value: full.relative_pct, tone: "bad" },
-          { name: "Two-way fixed effects", value: twfeRelative, tone: "bad" },
-          { name: "Careful analysis (20 wikis)", value: subset.relative_pct, tone: "plain" },
-        ]}
-      />
+      <figure>
+        <div className="fig-head">
+          <span className="fig-title">Figure 1 · each estimate marked against the trial</span>
+          <span className="fig-key">
+            <span>
+              <i style={{ color: "var(--truth)" }} />
+              known answer
+            </span>
+            <span>
+              <i style={{ color: "var(--miss)" }} />
+              contaminated
+            </span>
+            <span>
+              <i style={{ color: "var(--ink-2)" }} />
+              defensible
+            </span>
+          </span>
+        </div>
+        <GapGauge
+          label="Estimated relative effect on newcomer activation, by analysis, against the trial"
+          truth={trial.relative_pct}
+          truthName={`trial · ${pct(trial.relative_pct)}`}
+          marks={[
+            {
+              name: "Randomised trial",
+              detail: "10 wikis · the truth",
+              value: trial.relative_pct,
+              tone: "truth",
+            },
+            {
+              name: "Obvious analysis",
+              detail: "all 31 wikis",
+              value: full.relative_pct,
+              tone: "miss",
+            },
+            {
+              name: "Two-way fixed effects",
+              detail: "the standard method",
+              value: twfeRelative,
+              tone: "miss",
+            },
+            {
+              name: "Careful analysis",
+              detail: "20 alphabetically-timed wikis",
+              value: subset.relative_pct,
+              tone: "plain",
+            },
+          ]}
+        />
+        <figcaption>
+          The two analyses that land nearest the trial are the two that should not be believed. The
+          one built to be defensible sits {carefulGap.toFixed(1)} points below it, and its interval
+          covers zero.
+        </figcaption>
+      </figure>
 
       <div className="scroll">
         <table>
@@ -73,7 +137,7 @@ export default function Finding() {
               <td className="num">+{trial.effect_pp.toFixed(2)} pp</td>
               <td className="num">{pct(trial.relative_pct)}</td>
               <td>
-                <span className="tag ok">the truth</span>
+                <span className="pill ok">the truth</span>
               </td>
             </tr>
             <tr>
@@ -83,7 +147,7 @@ export default function Finding() {
               <td className="num">+{full.att_pp.toFixed(2)} pp</td>
               <td className="num">{pct(full.relative_pct)}</td>
               <td>
-                <span className="tag bad">contaminated</span>
+                <span className="pill bad">contaminated</span>
               </td>
             </tr>
             <tr>
@@ -93,7 +157,7 @@ export default function Finding() {
               <td className="num">+{(twfe.coef * 100).toFixed(2)} pp</td>
               <td className="num">{pct(twfeRelative)}</td>
               <td>
-                <span className="tag bad">
+                <span className="pill bad">
                   {(estimates.samples.full.bacon[PRIMARY].forbidden_weight * 100).toFixed(0)}%
                   forbidden
                 </span>
@@ -106,7 +170,7 @@ export default function Finding() {
               <td className="num">+{subset.att_pp.toFixed(2)} pp</td>
               <td className="num">{pct(subset.relative_pct)}</td>
               <td>
-                <span className="tag warn">includes zero</span>
+                <span className="pill warn">includes zero</span>
               </td>
             </tr>
           </tbody>
@@ -146,7 +210,9 @@ export default function Finding() {
           </thead>
           <tbody>
             <tr>
-              <td>Eleven wikis whose timing was <em>chosen</em></td>
+              <td>
+                Eleven wikis whose timing was <em>chosen</em>
+              </td>
               <td className="num">+{(eleven.att * 100).toFixed(2)} pp</td>
               <td className="num">
                 +{(eleven.ci_lo * 100).toFixed(2)} to +{(eleven.ci_hi * 100).toFixed(2)}
@@ -163,41 +229,69 @@ export default function Finding() {
         </table>
       </div>
 
-      <p>
-        That is backwards. Fewer wikis should give a <em>less</em> certain answer, not a bigger one.
-        The effect is living in the wikis somebody chose the timing for — which is precisely the
-        contamination the alphabetical ordering was meant to rule out.
-      </p>
+      <div className="callout miss">
+        <p>
+          That is backwards. Fewer wikis should give a <em>less</em> certain answer, not a bigger
+          one. The effect is living in the wikis somebody chose the timing for — which is precisely
+          the contamination the alphabetical ordering was meant to rule out.
+        </p>
+      </div>
 
       <h2>What happened around the switch</h2>
 
-      <EventStudy
-        label="Effect on activation by month relative to switch-on, alphabetically-timed wikis"
-        series={events}
-      />
-      <figcaption>
-        Alphabetically-timed wikis. Each point is the estimated effect that many months before or
-        after the feature was switched on, with a 95% band covering the whole picture at once rather
-        than each month separately. Nothing before the switch departs from zero — which is what makes
-        the design usable — and nothing after it clearly departs either.
-      </figcaption>
+      <figure>
+        <div className="fig-head">
+          <span className="fig-title">Figure 2 · event study, alphabetically-timed wikis</span>
+          <span className="fig-key">
+            <span>
+              <i style={{ color: "var(--ink-3)" }} />
+              before
+            </span>
+            <span>
+              <i style={{ color: "var(--ink)" }} />
+              after, covers zero
+            </span>
+            <span>
+              <i style={{ color: "var(--truth)" }} />
+              after, clears zero
+            </span>
+          </span>
+        </div>
+        <EventStudy
+          label="Effect on activation by month relative to switch-on, alphabetically-timed wikis"
+          series={events}
+        />
+        <figcaption>
+          Each point is the estimated effect that many months before or after the feature was
+          switched on, with a 95% band covering the whole picture at once rather than each month
+          separately. Nothing before the switch departs from zero — which is what makes the design
+          usable — and nothing after it clearly departs either.
+        </figcaption>
+      </figure>
 
       <h2>What this does and does not show</h2>
 
-      <h3>It does not show the feature fails</h3>
-      <p>
-        The trial is better evidence than this and it found a real improvement. This design measures
-        something different — <em>every</em> newcomer on a wiki that switched the feature on, most of
-        whom never encountered it — so a smaller number was expected from the start, and was written
-        down as the expected result before any data was collected.
-      </p>
-
-      <h3>It does not show the method was validated</h3>
-      <p>
-        The method matched the trial only when it was done badly. An analyst running the obvious
-        version would have got {pct(full.relative_pct)} against {pct(trial.relative_pct)}, declared
-        success, and been wrong — with nothing in the output to say so.
-      </p>
+      <div className="grid">
+        <div className="card truth">
+          <span className="pill ok">not shown</span>
+          <h3>That the feature fails</h3>
+          <p>
+            The trial is better evidence than this and it found a real improvement. This design
+            measures something different — <em>every</em> newcomer on a wiki that switched the
+            feature on, most of whom never encountered it — so a smaller number was expected from the
+            start, and was written down as the expected result before any data was collected.
+          </p>
+        </div>
+        <div className="card miss">
+          <span className="pill bad">not shown</span>
+          <h3>That the method was validated</h3>
+          <p>
+            The method matched the trial only when it was done badly. An analyst running the obvious
+            version would have got {pct(full.relative_pct)} against {pct(trial.relative_pct)},
+            declared success, and been wrong — with nothing in the output to say so.
+          </p>
+        </div>
+      </div>
 
       <p className="note">
         The <Link href="/tests">eight checks</Link> are what revealed it, and they were fixed{" "}

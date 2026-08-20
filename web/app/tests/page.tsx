@@ -1,9 +1,11 @@
-import { PRIMARY, falsification, falsificationR3R5 } from "../../lib/results";
+import { falsification, falsificationR3R5 } from "../../lib/results";
 
 export const metadata = { title: "Tests — Groundtruth" };
 
-function Verdict({ passed, text }: { passed: boolean; text: string }) {
-  return <span className={`tag ${passed ? "ok" : "bad"}`}>{text}</span>;
+type Mark = "pass" | "fail" | "mixed";
+
+function Stamp({ mark, text }: { mark: Mark; text: string }) {
+  return <span className={`stamp ${mark}`}>{text}</span>;
 }
 
 export default function Tests() {
@@ -17,89 +19,125 @@ export default function Tests() {
   const r4Lo = Math.min(...leaveOut) * 100;
   const r4Hi = Math.max(...leaveOut) * 100;
 
+  // Every row is stated once, here, so the ledger and the counts above it
+  // cannot drift apart.
+  const CHECKS: {
+    id: string;
+    tag?: string;
+    ask: React.ReactNode;
+    detail?: React.ReactNode;
+    mark: Mark;
+    text: string;
+  }[] = [
+    {
+      id: "R-1",
+      tag: "kill criterion",
+      ask: "Were the groups on parallel paths beforehand?",
+      detail: `joint Wald over eleven pre-treatment months · p = ${full.R1_pretrends.p_value.toFixed(3)}`,
+      mark: full.R1_pretrends.rejects_at_05 ? "fail" : "pass",
+      text: full.R1_pretrends.rejects_at_05 ? "failed" : "passed",
+    },
+    {
+      id: "R-2",
+      ask: "Fake the dates eighteen months early — does it still find an effect?",
+      detail: "on the careful sample, it does",
+      mark: "fail",
+      text: "failed",
+    },
+    {
+      id: "R-3",
+      ask: "Test people the feature is never offered to",
+      detail: "accounts over a year old · no effect on either scale",
+      mark: "pass",
+      text: "passed",
+    },
+    {
+      id: "R-4",
+      ask: "Drop each rollout wave in turn",
+      detail: `the estimate travels from +${r4Lo.toFixed(1)} to +${r4Hi.toFixed(1)} pp`,
+      mark: "mixed",
+      text: "fragile",
+    },
+    {
+      id: "R-5",
+      ask: "Change the wiki-size cutoff",
+      detail: "the point estimate holds; its significance does not",
+      mark: "mixed",
+      text: "significance moves",
+    },
+    {
+      id: "R-6",
+      ask: "Was rollout timing related to prior trends?",
+      detail: `pre-treatment trend against treatment month · p = ${full.R6_balance?.trend.p_value.toFixed(3)}`,
+      mark: "fail",
+      text: "failed",
+    },
+    {
+      id: "R-7",
+      ask: (
+        <>
+          Did wikis change <em>before</em> the switch?
+        </>
+      ),
+      detail: `anticipation Wald · p = ${full.R7_anticipation.p_value.toFixed(3)}`,
+      mark: full.R7_anticipation.rejects_at_05 ? "fail" : "pass",
+      text: full.R7_anticipation.rejects_at_05 ? "failed" : "passed",
+    },
+    {
+      id: "R-8",
+      ask: "Restrict to alphabetically-timed wikis",
+      detail: "the headline effect does not survive it",
+      mark: "mixed",
+      text: "effect disappears",
+    },
+  ];
+
+  const count = (m: Mark) => CHECKS.filter((c) => c.mark === m).length;
+
   return (
     <>
+      <span className="kicker">The checks</span>
       <h1>Eight checks, fixed before any data</h1>
-      <p className="tagline">
+      <p className="lede">
         Each was written into the pre-registration before a single figure existed, and each is
         published whatever it showed. Two failed.
       </p>
 
-      <div className="scroll">
-        <table>
-          <thead>
-            <tr>
-              <th>Check</th>
-              <th>What it asks</th>
-              <th>Result</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>R-1 <span className="dim">kill criterion</span></td>
-              <td>Were the groups on parallel paths beforehand?</td>
-              <td>
-                <Verdict passed={!full.R1_pretrends.rejects_at_05} text="passed" />{" "}
-                <span className="dim">p = {full.R1_pretrends.p_value.toFixed(3)}</span>
-              </td>
-            </tr>
-            <tr>
-              <td>R-2</td>
-              <td>Fake the dates 18 months early — does it still find an effect?</td>
-              <td>
-                <Verdict passed={false} text="failed" />{" "}
-                <span className="dim">on the careful sample</span>
-              </td>
-            </tr>
-            <tr>
-              <td>R-3</td>
-              <td>Test people the feature is never offered to</td>
-              <td>
-                <Verdict passed={true} text="passed" /> <span className="dim">no effect</span>
-              </td>
-            </tr>
-            <tr>
-              <td>R-4</td>
-              <td>Drop each rollout wave in turn</td>
-              <td>
-                <Verdict passed={false} text="fragile" />{" "}
-                <span className="dim">
-                  +{r4Lo.toFixed(1)} to +{r4Hi.toFixed(1)} pp
-                </span>
-              </td>
-            </tr>
-            <tr>
-              <td>R-5</td>
-              <td>Change the wiki-size cutoff</td>
-              <td>
-                <Verdict passed={false} text="significance moves" />
-              </td>
-            </tr>
-            <tr>
-              <td>R-6</td>
-              <td>Was rollout timing related to prior trends?</td>
-              <td>
-                <Verdict passed={false} text="failed" />{" "}
-                <span className="dim">p = {full.R6_balance?.trend.p_value.toFixed(3)}</span>
-              </td>
-            </tr>
-            <tr>
-              <td>R-7</td>
-              <td>Did wikis change <em>before</em> the switch?</td>
-              <td>
-                <Verdict passed={!full.R7_anticipation.rejects_at_05} text="passed" />{" "}
-                <span className="dim">p = {full.R7_anticipation.p_value.toFixed(3)}</span>
-              </td>
-            </tr>
-            <tr>
-              <td>R-8</td>
-              <td>Restrict to alphabetically-timed wikis</td>
-              <td>
-                <Verdict passed={false} text="effect disappears" />
-              </td>
-            </tr>
-          </tbody>
-        </table>
+      <div className="cells">
+        <div>
+          <div className="stat-value">{CHECKS.length}</div>
+          <div className="stat-label">checks, fixed in advance</div>
+        </div>
+        <div>
+          <div className="stat-value ok">{count("pass")}</div>
+          <div className="stat-label">passed outright</div>
+        </div>
+        <div>
+          <div className="stat-value bad">{count("fail")}</div>
+          <div className="stat-label">failed</div>
+        </div>
+        <div>
+          <div className="stat-value warn">{count("mixed")}</div>
+          <div className="stat-label">survived, but qualified</div>
+        </div>
+      </div>
+
+      <div className="ledger">
+        {CHECKS.map((c) => (
+          <div className="ledger-row" key={c.id}>
+            <div className="ledger-id">
+              {c.id}
+              {c.tag && <small>{c.tag}</small>}
+            </div>
+            <div className="ledger-ask">
+              {c.ask}
+              {c.detail && <span className="detail">{c.detail}</span>}
+            </div>
+            <div className="ledger-mark">
+              <Stamp mark={c.mark} text={c.text} />
+            </div>
+          </div>
+        ))}
       </div>
 
       <h2>R-1 — the one that could have ended it</h2>
@@ -138,7 +176,9 @@ export default function Tests() {
                   <td className="num">{sample.R1_pretrends.wald.toFixed(2)}</td>
                   <td className="num">{sample.R1_pretrends.p_value.toFixed(3)}</td>
                   <td>
-                    <Verdict passed={!sample.R1_pretrends.rejects_at_05} text="passed" />
+                    <span className={`pill ${sample.R1_pretrends.rejects_at_05 ? "bad" : "ok"}`}>
+                      {sample.R1_pretrends.rejects_at_05 ? "failed" : "passed"}
+                    </span>
                   </td>
                 </tr>
               );
@@ -175,10 +215,10 @@ export default function Tests() {
                 {((full.R2_placebo_timing.ci_hi ?? 0) * 100).toFixed(2)}
               </td>
               <td>
-                <Verdict passed={true} text="null, as it should be" />
+                <span className="pill ok">null, as it should be</span>
               </td>
             </tr>
-            <tr>
+            <tr className="emph">
               <td>Alphabetically-timed</td>
               <td className="num">+{((subset.R2_placebo_timing.att ?? 0) * 100).toFixed(2)} pp</td>
               <td className="num">
@@ -186,18 +226,20 @@ export default function Tests() {
                 {((subset.R2_placebo_timing.ci_hi ?? 0) * 100).toFixed(2)}
               </td>
               <td>
-                <Verdict passed={false} text="finds an effect" />
+                <span className="pill bad">finds an effect</span>
               </td>
             </tr>
           </tbody>
         </table>
       </div>
-      <p className="note">
-        The failure lands on the sample nominated in advance as the trustworthy one. One construction
-        note, offered as a caveat rather than a dismissal: the careful sample&rsquo;s cohorts are
-        later, so shifting them back eighteen months leaves a thin slice to test on, and thin slices
-        throw wide results.
-      </p>
+      <div className="callout miss">
+        <p>
+          The failure lands on the sample nominated in advance as the trustworthy one. One
+          construction note, offered as a caveat rather than a dismissal: the careful sample&rsquo;s
+          cohorts are later, so shifting them back eighteen months leaves a thin slice to test on,
+          and thin slices throw wide results.
+        </p>
+      </div>
 
       <h2>R-3 — the reassuring one</h2>
       <p>
@@ -226,7 +268,9 @@ export default function Tests() {
                     {Math.abs(v.att).toFixed(scale === "log1p" ? 3 : 0)}
                   </td>
                   <td>
-                    <Verdict passed={!v.excludes_zero} text={v.excludes_zero ? "moves" : "null"} />
+                    <span className={`pill ${v.excludes_zero ? "bad" : "ok"}`}>
+                      {v.excludes_zero ? "moves" : "null"}
+                    </span>
                   </td>
                 </tr>
               )),
@@ -265,13 +309,13 @@ export default function Tests() {
                 <td className="num">{arms.full.wikis}</td>
                 <td className="num">
                   +{(arms.full.att * 100).toFixed(2)}{" "}
-                  <span className={arms.full.excludes_zero ? "ok" : "muted"}>
+                  <span className={arms.full.excludes_zero ? "ok" : "dim"}>
                     {arms.full.excludes_zero ? "✓" : "—"}
                   </span>
                 </td>
                 <td className="num">
                   +{(arms.alphabetical_R8.att * 100).toFixed(2)}{" "}
-                  <span className={arms.alphabetical_R8.excludes_zero ? "ok" : "muted"}>
+                  <span className={arms.alphabetical_R8.excludes_zero ? "ok" : "dim"}>
                     {arms.alphabetical_R8.excludes_zero ? "✓" : "—"}
                   </span>
                 </td>
@@ -304,15 +348,14 @@ export default function Tests() {
               Object.entries(full.R6_balance)
                 .filter(([k]) => k !== "n_wikis")
                 .map(([k, v]) => (
-                  <tr key={k}>
+                  <tr key={k} className={v.significant_at_05 ? "emph" : undefined}>
                     <td>{k}</td>
                     <td className="num">{v.slope_per_month.toFixed(5)}</td>
                     <td className="num">{v.p_value.toFixed(3)}</td>
                     <td>
-                      <Verdict
-                        passed={!v.significant_at_05}
-                        text={v.significant_at_05 ? "imbalanced" : "balanced"}
-                      />
+                      <span className={`pill ${v.significant_at_05 ? "bad" : "ok"}`}>
+                        {v.significant_at_05 ? "imbalanced" : "balanced"}
+                      </span>
                     </td>
                   </tr>
                 ))}

@@ -7,11 +7,13 @@ const REPO = "https://github.com/Muhammad-Haris-3/Groundtruth";
 export default function About() {
   const trial = comparison.trial;
   const full = comparison.estimates[0];
+  const gap = Math.abs(full.relative_pct - trial.relative_pct);
 
   return (
     <>
+      <span className="kicker">The record</span>
       <h1>How this was kept honest</h1>
-      <p className="tagline">
+      <p className="lede">
         The design was committed before any outcome data existed, and the git history is what proves
         it.
       </p>
@@ -31,7 +33,7 @@ export default function About() {
             </tr>
           </thead>
           <tbody>
-            <tr>
+            <tr className="emph">
               <td>
                 <a href={`${REPO}/commit/0ba9b80`}>
                   <code>0ba9b80</code>
@@ -69,9 +71,7 @@ export default function About() {
                   <code>16b6760</code>
                 </a>
               </td>
-              <td>
-                The first time the trial&rsquo;s figures were used at all
-              </td>
+              <td>The first time the trial&rsquo;s figures were used at all</td>
             </tr>
           </tbody>
         </table>
@@ -82,33 +82,43 @@ export default function About() {
       </p>
 
       <h2>The sentence that decided how this reads</h2>
-      <div className="headline">
-        <div className="big" style={{ marginBottom: 0 }}>
-          &ldquo;If the estimate instead matches the experiment closely, that is{" "}
-          <em>surprising</em> and is to be treated with suspicion rather than relief.&rdquo;
-        </div>
+      <div className="pull">
+        <blockquote>
+          If the estimate instead matches the experiment closely, that is <em>surprising</em> and is
+          to be treated with suspicion rather than relief.
+        </blockquote>
+        <cite>PREREGISTRATION.md · committed before the number existed</cite>
       </div>
       <p>
-        Written months before the number existed. And the contaminated estimate did match — {pct(full.relative_pct)}{" "}
-        against the trial&rsquo;s {pct(trial.relative_pct)}.
+        And the contaminated estimate did match — {pct(full.relative_pct)} against the
+        trial&rsquo;s {pct(trial.relative_pct)}.
       </p>
       <p>
-        Without that line on record, a {Math.abs(full.relative_pct - trial.relative_pct).toFixed(1)}
-        -point miss is a validated method and a good day. With it, the match is evidence of a
-        problem. It cost one sentence and it inverted the conclusion.
+        Without that line on record, a {gap.toFixed(1)}-point miss is a validated method and a good
+        day. With it, the match is evidence of a problem. It cost one sentence and it inverted the
+        conclusion.
       </p>
 
       <h2>What was predicted, and what was found</h2>
-      <p>
-        The pre-registration also predicted the honest estimate would come out{" "}
-        <strong>smaller</strong> than the trial&rsquo;s — because the trial measured newcomers who
-        were <em>shown</em> the feature, while this measures every newcomer on a wiki that switched
-        it on, most of whom never encountered it. That is dilution, and it was expected.
-      </p>
-      <p>
-        Contamination was not. It was found afterwards: eleven wikis whose rollout timing was chosen
-        rather than assigned, inflating the full panel.
-      </p>
+      <div className="grid">
+        <div className="card">
+          <span className="pill">predicted</span>
+          <h3>Dilution</h3>
+          <p>
+            The honest estimate would come out <strong>smaller</strong> than the trial&rsquo;s —
+            because the trial measured newcomers who were <em>shown</em> the feature, while this
+            measures every newcomer on a wiki that switched it on, most of whom never encountered it.
+          </p>
+        </div>
+        <div className="card miss">
+          <span className="pill bad">not predicted</span>
+          <h3>Contamination</h3>
+          <p>
+            Found afterwards: eleven wikis whose rollout timing was chosen rather than assigned,
+            inflating the full panel.
+          </p>
+        </div>
+      </div>
       <p className="note">
         The two are kept apart deliberately. Dilution explains why an honest estimate sits below the
         trial; contamination explains why the dishonest one does not. Collapsing them into
@@ -154,15 +164,31 @@ export default function About() {
       </p>
 
       <h2>Reproducing it</h2>
+      <div className="cells">
+        <div>
+          <div className="stat-value">{estimates.bootstrap_draws.toLocaleString()}</div>
+          <div className="stat-label">bootstrap draws</div>
+        </div>
+        <div>
+          <div className="stat-value">{estimates.seed}</div>
+          <div className="stat-label">seed</div>
+        </div>
+        <div>
+          <div className="stat-value">{estimates.panel_rows.toLocaleString()}</div>
+          <div className="stat-label">wiki-months</div>
+        </div>
+        <div>
+          <div className="stat-value small">build time</div>
+          <div className="stat-label">when every figure here is read</div>
+        </div>
+      </div>
       <p className="note">
-        {estimates.bootstrap_draws.toLocaleString()} bootstrap draws, seed {estimates.seed}, over{" "}
-        {estimates.panel_rows.toLocaleString()} wiki-months. Every figure on this site is read at
-        build time from a committed results file — nothing is fetched, and there is no API to fetch
-        it from.
+        Every figure on this site is read at build time from a committed results file — nothing is
+        fetched, and there is no API to fetch it from.
       </p>
 
       <h2>What this does not claim</h2>
-      <ul className="note">
+      <ul>
         <li>Not that the finding is new — Wikimedia measured this properly and published it</li>
         <li>Not that the observational estimate should be believed over the trial</li>
         <li>
@@ -170,10 +196,12 @@ export default function About() {
           pre-registration said so in advance
         </li>
       </ul>
-      <p>
-        The claim is narrower: that an honest observational design, committed before the data, can be
-        marked against a known answer — and that this one was, and did not pass.
-      </p>
+      <div className="callout">
+        <p>
+          The claim is narrower: that an honest observational design, committed before the data, can
+          be marked against a known answer — and that this one was, and did not pass.
+        </p>
+      </div>
     </>
   );
 }
