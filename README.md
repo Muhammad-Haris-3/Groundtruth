@@ -16,6 +16,17 @@ matching the trial, for reasons that had nothing to do with being right.**
 
 ---
 
+## Power BI dashboard
+
+The comparison on one page, built from [`powerbi/prepare.py`](powerbi/prepare.py), which reads the
+committed `results/*.json`, so every figure matches the [decision memo](DECISION_MEMO.md): the trial
+found +17%, the careful estimate on 20 alphabetically-timed wikis +7% (95% range -6% to +18%), the
+obvious one on all 31 wikis +19%, the effect concentrates in the eleven wikis whose timing was chosen,
+and two of the seven pre-registered checks fail. Open [`powerbi/GroundTruth Dashboard.pbix`](powerbi/)
+in the free Power BI Desktop to explore it.
+
+![Groundtruth dashboard](powerbi/groundtruth-dashboard.png)
+
 ## Why this exists
 
 An analyst is asked *"did the thing we launched work?"* far more often than they
